@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UX Wireframes Hub · Rental 3D Tours (Pure Monochrome)</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <header class="wb-bar" aria-label="Wireframe Navigation">
+    <nav class="wb-group" aria-label="Product Switcher">
+      <a class="wb-nav-link is-active" href="index.html" aria-current="page">Hub</a>
+      <a class="wb-nav-link" href="renter-viewer.html">01 · Renter 3D Viewer</a>
+      <a class="wb-nav-link" href="landlord-pitch.html">02 · Landlord Pitch Page</a>
+    </nav>
+    <div class="wb-group">
+      <span class="wf-eyebrow">TARGET: 390×844 PORTRAIT IN-APP WEBVIEW · PURE B&amp;W WIREFRAMES</span>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section class="hub-header">
+      <div class="wf-eyebrow">RENTAL 3D TOURS · INTERACTIVE UX ARCHITECTURE REVIEW</div>
+      <h1 class="hub-h1">Pure Black-and-White Mobile UX Wireframes</h1>
+      <p class="hub-lead">
+        Zero brand styling, zero visual color noise, zero build step. Inspect the full spatial ergonomics,
+        state transitions, scroll-to-3D mechanics, and conversion hierarchy for both portrait mobile products
+        inside a simulated 390×844 WhatsApp / Facebook / Messenger in-app WebView.
+      </p>
+    </section>
+
+    <section class="hub-grid-2" aria-label="Wireframe Products">
+      <article class="hub-product-card">
+        <div>
+          <span class="hub-card-num">PRODUCT 01 · FINAL PRODUCT</span>
+          <h2 class="hub-card-title">Portrait Mobile Renter 3D Tour Viewer</h2>
+          <p class="hub-card-desc">
+            Google Street View–inspired single-thumb mobile 3D room walkthrough inside WhatsApp/FB WebViews.
+            96.6% unobstructed spatial canvas with direct drag-to-look, floor-tap 2D A* routing around furniture,
+            instant poster LCP loading, and human-friendly error recovery.
+          </p>
+          <div class="wf-crossed-box" style="height: 112px; margin-bottom: 14px;">
+            <span class="wf-crossed-label">[ 390×768 LIVE 3D CANVAS · 96.6% CLEAR ]</span>
+          </div>
+          <ul class="hub-feature-list">
+            <li>[1] Loading (poster.jpg LCP + 3.4 / 5.3 MB bar)</li>
+            <li>[2] First-Open Hint (1s sway + auto-dismissing pill)</li>
+            <li>[3] Active Explore (4 clickable floor spots + A* path + obstacle toast)</li>
+            <li>[4] Reset View (48×48px thumb button + return trajectory)</li>
+            <li>[5] Expired (6-month expiry) &amp; Error (retry + static photo fallback)</li>
+          </ul>
+        </div>
+        <a class="wf-btn-primary wf-btn-full" href="renter-viewer.html">Open 01 · Renter 3D Viewer →</a>
+      </article>
+
+      <article class="hub-product-card">
+        <div>
+          <span class="hub-card-num">PRODUCT 02 · SALES LANDING PAGE</span>
+          <h2 class="hub-card-title">Landlord Pitch Page (Scroll-to-3D Demo)</h2>
+          <p class="hub-card-desc">
+            Cold-DM single-page conversion funnel for Malaysian FB Marketplace &amp; Mudah.my landlords.
+            Starts as a recognizable flat listing card, transforms via anti-scrolljacking scroll-to-3D into an
+            explicit opt-in locked 3D walkthrough, and closes on RM50 flat pricing via WhatsApp.
+          </p>
+          <div class="wf-crossed-box" style="height: 112px; margin-bottom: 14px;">
+            <span class="wf-crossed-label">[ 8-SECTION SCROLL-TO-3D FUNNEL + LOCKED 3D ]</span>
+          </div>
+          <ul class="hub-feature-list">
+            <li>[1] Under-3s Outcome Hero + Flat FB/Mudah Listing Card</li>
+            <li>[2] 180% Scroll-to-3D Stage (pointer-events: none + Skip demo)</li>
+            <li>[3] Locked Full-Viewport 3D Mode (scroll lock + top-right ✕ Exit)</li>
+            <li>[4] Before/After, 3-Step WA Doc Flow &amp; FB Link-Safety Badge/QR</li>
+            <li>[5] RM50 / +RM20 Pricing, 4 FAQ Accordions &amp; Sticky WA Bar</li>
+          </ul>
+        </div>
+        <a class="wf-btn-primary wf-btn-full" href="landlord-pitch.html">Open 02 · Landlord Pitch Page →</a>
+      </article>
+    </section>
+
+    <section class="hub-section" aria-labelledby="tokens-heading">
+      <div class="wf-eyebrow">STRICT MONOCHROME SPECIFICATION</div>
+      <h2 id="tokens-heading" class="hub-section-title" style="margin-top: 4px;">Approved 7-Token Wireframe Palette</h2>
+      <div class="swatch-grid">
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #FFFFFF;"></div>
+          <div class="swatch-hex">#FFFFFF</div>
+          <div class="swatch-role">Primary surface &amp; HUD pills</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #F4F4F4;"></div>
+          <div class="swatch-hex">#F4F4F4</div>
+          <div class="swatch-role">Workbench &amp; subtle cards</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #E5E5E5;"></div>
+          <div class="swatch-hex">#E5E5E5</div>
+          <div class="swatch-role">Crossed-box placeholders</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #BDBDBD;"></div>
+          <div class="swatch-hex">#BDBDBD</div>
+          <div class="swatch-role">Muted borders &amp; X-lines</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #666666;"></div>
+          <div class="swatch-hex">#666666</div>
+          <div class="swatch-role">Eyebrows &amp; captions</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #111111;"></div>
+          <div class="swatch-hex">#111111</div>
+          <div class="swatch-role">Body copy &amp; 1.5px outlines</div>
+        </div>
+        <div class="swatch-item">
+          <div class="swatch-chip" style="background: #000000;"></div>
+          <div class="swatch-hex">#000000</div>
+          <div class="swatch-role">CTAs, headings &amp; active</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-section" aria-labelledby="principles-heading">
+      <div class="wf-eyebrow">RESEARCH-BACKED MOBILE BASELINE</div>
+      <h2 id="principles-heading" class="hub-section-title" style="margin-top: 4px;">Key Mobile UX Principles Applied</h2>
+      <div class="principles-grid">
+        <div class="principle-box">
+          <h3>1. Bottom 35% One-Thumb Ergonomics</h3>
+          <p>Frequent controls (Reset View, Tap to Explore, Sticky WhatsApp CTA) sit inside y = 549–844px. Explicit ✕ Exit intentionally sits top-right to prevent accidental drag exits.</p>
+        </div>
+        <div class="principle-box">
+          <h3>2. 48×48px Touch Target Discipline</h3>
+          <p>All primary CTAs, Reset buttons, FAQ triggers, and the locked 3D Exit button meet or exceed Material 3 (48dp) and Apple HIG (44pt) with clear separation.</p>
+        </div>
+        <div class="principle-box">
+          <h3>3. In-App WebView Safe Areas (100svh)</h3>
+          <p>Simulates 32px status bar + 44px WhatsApp/FB WebView header + 34px bottom gesture indicator so app HUD elements never duplicate back buttons or clip under system chrome.</p>
+        </div>
+        <div class="principle-box">
+          <h3>4. Zero-Clutter Spatial HUD (96.6% Clear)</h3>
+          <p>Direct drag-to-look + single floor tap with projected perspective reticle and 2D A* curve around obstacles. Zero virtual joysticks, zero modal tutorials.</p>
+        </div>
+        <div class="principle-box">
+          <h3>5. Anti-Scrolljacking Scroll-to-3D</h3>
+          <p>3D stage keeps pointer-events: none during normal scroll, maps reveal strictly to scroll ratio with Skip demo ↓, and requires an explicit Tap to Explore click before locking scroll.</p>
+        </div>
+        <div class="principle-box">
+          <h3>6. Inspection Controls Built In</h3>
+          <p>Each wireframe includes [Annotations: OFF/ON] for numbered UX rationale pins + sidebar, and [Ergonomic Guides: OFF/ON] to inspect safe areas and the Bottom 35% Thumb Zone.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

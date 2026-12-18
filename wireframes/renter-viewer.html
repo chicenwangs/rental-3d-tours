@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>01 · Renter 3D Tour Viewer Wireframe (390×844 Pure Monochrome)</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <!-- TOP DESKTOP REVIEW WORKBENCH BAR -->
+  <header class="wb-bar" aria-label="Wireframe Review Workbench">
+    <nav class="wb-group" aria-label="Product Switcher">
+      <a class="wb-nav-link" href="index.html">Hub</a>
+      <a class="wb-nav-link is-active" href="renter-viewer.html" aria-current="page">01 · Renter 3D Viewer</a>
+      <a class="wb-nav-link" href="landlord-pitch.html">02 · Landlord Pitch Page</a>
+    </nav>
+
+    <div class="wb-group" role="tablist" aria-label="Viewer State Switcher">
+      <button type="button" class="wb-state-pill" data-state="loading" role="tab" aria-selected="false">Loading</button>
+      <button type="button" class="wb-state-pill" data-state="hint" role="tab" aria-selected="false">First-Open Hint</button>
+      <button type="button" class="wb-state-pill is-active" data-state="explore" role="tab" aria-selected="true">Active Explore</button>
+      <button type="button" class="wb-state-pill" data-state="reset" role="tab" aria-selected="false">Reset View</button>
+      <button type="button" class="wb-state-pill" data-state="expired" role="tab" aria-selected="false">Expired</button>
+      <button type="button" class="wb-state-pill" data-state="error" role="tab" aria-selected="false">Error</button>
+    </div>
+
+    <div class="wb-group" aria-label="Inspection Toggles">
+      <button type="button" id="toggleAnnotations" class="wb-toggle-btn" aria-pressed="false">[Annotations: OFF]</button>
+      <button type="button" id="toggleErgo" class="wb-toggle-btn" aria-pressed="false">[Ergonomic Guides: OFF]</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE: 390x844 PHONE FRAME + TOGGLEABLE UX RATIONALE SIDEBAR -->
+  <main class="wb-workspace" id="workbenchRoot">
+    <section class="wb-stage-col" aria-label="Mobile Device Preview">
+      <div class="wb-device-meta">
+        <span>390×844px · PORTRAIT IN-APP WEBVIEW</span>
+        <span id="stateMetaLabel">STATE: ACTIVE EXPLORE (96.6% CLEAR)</span>
+      </div>
+
+      <div class="phone-frame" id="phoneFrame">
+        <!-- SIMULATED SYSTEM STATUS BAR (32px) -->
+        <div class="phone-status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone-status-icons">
+            <span>5G</span>
+            <span>[||||]</span>
+            <span>[===]</span>
+          </span>
+        </div>
+
+        <!-- SIMULATED WHATSAPP / FB IN-APP WEBVIEW BAR (44px) -->
+        <div class="phone-webview-bar" aria-hidden="true">
+          <span class="webview-sys-icon">✕</span>
+          <span class="webview-url">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+              <rect x="1.5" y="5.5" width="7" height="5.5" stroke="#666666" stroke-width="1.2"/>
+              <path d="M3 5.5V3.5C3 2.4 3.9 1.5 5 1.5C6.1 1.5 7 2.4 7 3.5V5.5" stroke="#666666" stroke-width="1.2"/>
+            </svg>
+            <span>tours.example.com/tour/pilot-room</span>
+          </span>
+          <span class="webview-sys-icon">⋯</span>
+        </div>
+
+        <!-- LIVE 100svh WEBVIEW APP SURFACE (768px) -->
+        <div class="phone-app" id="phoneApp">
+          <!-- INTERACTIVE 3D ARCHITECTURAL WIREFRAME CANVAS (V2) -->
+          <div class="viewer-canvas-wrap" id="viewerCanvas" aria-label="Interactive 3D room wireframe canvas. Drag horizontally to look around or tap a walkable floor zone to glide.">
+            <svg class="viewer-svg-stage" id="roomSvg" viewBox="0 0 390 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural wireframe perspective of Master Room bedroom">
+              <!-- Subtle sky/room background -->
+              <rect x="0" y="0" width="390" height="768" fill="#F4F4F4"/>
+
+              <!-- Movable camera perspective group (shifts smoothly on horizontal drag) -->
+              <g id="roomScene">
+                <!-- Ceiling plane -->
+                <polygon points="-70,0 460,0 326,158 64,158" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                <!-- Back wall -->
+                <rect x="64" y="158" width="262" height="248" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                <!-- Left wall -->
+                <polygon points="-70,0 64,158 64,406 -70,636" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                <!-- Right wall -->
+                <polygon points="460,0 326,158 326,406 460,636" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                <!-- Walkable floor plane (Y = 0) -->
+                <polygon points="64,406 326,406 460,636 460,768 -70,768 -70,636" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+
+                <!-- Ceiling lamp wireframe -->
+                <ellipse cx="195" cy="78" rx="28" ry="8" fill="#F4F4F4" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                <line x1="195" y1="0" x2="195" y2="70" stroke="#BDBDBD" stroke-width="1"/>
+
+                <!-- Back wall WINDOW -->
+                <g aria-label="Bedroom window">
+                  <rect x="132" y="190" width="126" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                  <line x1="195" y1="190" x2="195" y2="304" stroke="#111111" stroke-width="1"/>
+                  <line x1="132" y1="247" x2="258" y2="247" stroke="#BDBDBD" stroke-width="1"/>
+                  <line x1="132" y1="190" x2="258" y2="304" stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4"/>
+                  <rect x="155" y="236" width="80" height="22" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                  <text x="195" y="250" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#111111">[ WINDOW ]</text>
+                </g>
+
+                <!-- Left wall WARDROBE (architectural outline) -->
+                <g aria-label="Wardrobe against left wall">
+                  <polygon points="-10,140 54,196 54,424 -10,492" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                  <line x1="24" y1="170" x2="24" y2="456" stroke="#666666" stroke-width="1" stroke-dasharray="4 3"/>
+                  <rect x="6" y="302" width="56" height="20" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                  <text x="34" y="315" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#666666" pointer-events="none">WARDROBE</text>
+                </g>
+
+                <!-- Perspective Floor Grid (Y = 0) -->
+                <g stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4">
+                  <!-- Converging depth lines -->
+                  <line x1="108" y1="406" x2="22" y2="768"/>
+                  <line x1="152" y1="406" x2="108" y2="768"/>
+                  <line x1="195" y1="406" x2="195" y2="768"/>
+                  <line x1="238" y1="406" x2="282" y2="768"/>
+                  <line x1="282" y1="406" x2="368" y2="768"/>
+                  <!-- Horizontal perspective rows -->
+                  <line x1="40" y1="448" x2="350" y2="448"/>
+                  <line x1="12" y1="496" x2="378" y2="496"/>
+                  <line x1="-22" y1="554" x2="412" y2="554"/>
+                  <line x1="-58" y1="620" x2="448" y2="620"/>
+                  <line x1="-70" y1="696" x2="460" y2="696"/>
+                </g>
+
+                <!-- Floor Y=0 tag (positioned clearly below Entrance marker, centered between HUD items) -->
+                <text x="195" y="714" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#666666" pointer-events="none">FLOOR GRID (Y = 0)</text>
+
+                <!-- OBSTACLE 1: DESK (Left-Mid, Clickable -> Non-Walkable Toast) -->
+                <g id="obstacleDesk" class="wf-obstacle" data-obstacle="DESK" style="cursor: not-allowed;">
+                  <!-- Floor footprint -->
+                  <polygon points="40,466 118,466 100,536 10,536" fill="#E5E5E5" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <!-- Desk top & legs -->
+                  <polygon points="40,420 118,420 100,482 10,482" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                  <line x1="40" y1="420" x2="40" y2="466" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="118" y1="420" x2="118" y2="466" stroke="#111111" stroke-width="1.2"/>
+                  <line x1="100" y1="482" x2="100" y2="536" stroke="#111111" stroke-width="1.5"/>
+                  <line x1="10" y1="482" x2="10" y2="536" stroke="#111111" stroke-width="1.5"/>
+                  <!-- Crossed top lines -->
+                  <line x1="40" y1="420" x2="100" y2="482" stroke="#BDBDBD" stroke-width="1"/>
+                  <line x1="118" y1="420" x2="10" y2="482" stroke="#BDBDBD" stroke-width="1"/>
+                  <rect x="20" y="440" width="88" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                  <text x="64" y="453" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#111111" pointer-events="none">[DESK · Obstacle]</text>
+                </g>
+
+                <!-- OBSTACLE 2: BED (Center-Right, Clickable -> Non-Walkable Toast) -->
+                <g id="obstacleBed" class="wf-obstacle" data-obstacle="BED" style="cursor: not-allowed;">
+                  <!-- Floor footprint / shadow block -->
+                  <polygon points="200,450 342,450 386,574 220,574" fill="#E5E5E5" stroke="#111111" stroke-width="1.5" stroke-dasharray="5 3"/>
+                  <!-- Headboard -->
+                  <polygon points="200,378 342,378 342,450 200,450" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                  <!-- Mattress top surface -->
+                  <polygon points="200,412 342,412 386,526 220,526" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                  <!-- Mattress front edge -->
+                  <polygon points="220,526 386,526 386,574 220,574" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                  <!-- Left mattress side -->
+                  <polygon points="200,412 220,526 220,574 200,450" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                  <!-- Crossed wireframe lines on mattress -->
+                  <line x1="200" y1="412" x2="386" y2="526" stroke="#BDBDBD" stroke-width="1"/>
+                  <line x1="342" y1="412" x2="220" y2="526" stroke="#BDBDBD" stroke-width="1"/>
+                  <!-- Pillow boxes -->
+                  <polygon points="212,418 266,418 272,440 216,440" fill="#F4F4F4" stroke="#666666" stroke-width="1"/>
+                  <polygon points="278,418 332,418 340,440 284,440" fill="#F4F4F4" stroke="#666666" stroke-width="1"/>
+                  <!-- Obstacle Label (sits cleanly above Bottom 35% Thumb Zone guide line) -->
+                  <rect x="228" y="438" width="112" height="24" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+                  <text x="284" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#000000" pointer-events="none">[ BED · Obstacle ]</text>
+                </g>
+
+                <!-- CLICKABLE FLOOR HOTSPOTS (4 walkable floor zones) -->
+                <g id="floorHotspots">
+                  <!-- Hotspot 1: Window (back-center-left) -->
+                  <g class="wf-hotspot" data-hotspot="window" data-spot="window" style="cursor: pointer;">
+                    <ellipse cx="164" cy="436" rx="26" ry="14" fill="rgba(255,255,255,0.75)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="164" cy="436" r="2.5" fill="#666666" pointer-events="none"/>
+                    <text x="164" y="420" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#666666" pointer-events="none">TAP: WINDOW</text>
+                  </g>
+
+                  <!-- Hotspot 2: Mid-Corridor (between DESK and BED) -->
+                  <g class="wf-hotspot" data-hotspot="mid" data-spot="mid" style="cursor: pointer;">
+                    <ellipse cx="164" cy="526" rx="28" ry="15" fill="rgba(255,255,255,0.75)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="164" cy="526" r="2.5" fill="#666666" pointer-events="none"/>
+                    <text x="164" y="509" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#666666" pointer-events="none">TAP: CENTER</text>
+                  </g>
+
+                  <!-- Hotspot 3: Left Wardrobe Floor -->
+                  <g class="wf-hotspot" data-hotspot="wardrobe" data-spot="wardrobe" style="cursor: pointer;">
+                    <ellipse cx="88" cy="596" rx="30" ry="16" fill="rgba(255,255,255,0.75)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="88" cy="596" r="2.5" fill="#666666" pointer-events="none"/>
+                    <text x="88" y="624" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#666666" pointer-events="none">TAP: LEFT FLOOR</text>
+                  </g>
+
+                  <!-- Hotspot 4: Front-Right Foot of Bed -->
+                  <g class="wf-hotspot" data-hotspot="footbed" data-spot="footbed" style="cursor: pointer;">
+                    <ellipse cx="294" cy="614" rx="30" ry="16" fill="rgba(255,255,255,0.75)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="294" cy="614" r="2.5" fill="#666666" pointer-events="none"/>
+                    <text x="294" y="640" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#666666" pointer-events="none">TAP: BED FOOT</text>
+                  </g>
+                </g>
+
+                <!-- ACTIVE A* CURVED PATH + FLOOR RETICLE (V4) -->
+                <g id="astarLayer" pointer-events="none">
+                  <!-- White halo underneath dashed path for high legibility -->
+                  <path id="astarPathHalo" d="M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                  <path id="astarPathLine" d="M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436" fill="none" stroke="#111111" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+                  <!-- A* Glide Label -->
+                  <g id="astarLabelGroup" transform="translate(108, 558)">
+                    <rect x="-46" y="-11" width="92" height="20" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                    <text id="astarLabelText" x="0" y="3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#000000">A* glide (0.9s)</text>
+                  </g>
+
+                  <!-- Projected Perspective Double-Ring Floor Reticle (48x26px) -->
+                  <g id="floorReticle" transform="translate(164, 436)">
+                    <ellipse cx="0" cy="0" rx="24" ry="13" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+                    <ellipse cx="0" cy="0" rx="24" ry="13" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 3"/>
+                    <ellipse cx="0" cy="0" rx="13" ry="7" fill="rgba(255,255,255,0.85)" stroke="#111111" stroke-width="1.5"/>
+                    <circle cx="0" cy="0" r="3.5" fill="#000000"/>
+                  </g>
+                </g>
+
+                <!-- RETURN TRAJECTORY ARROW (Shown only in Reset View state) -->
+                <g id="resetTrajectoryLayer" style="display: none;" pointer-events="none">
+                  <path d="M 164 446 C 142 516, 152 582, 192 638" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M 164 446 C 142 516, 152 582, 192 638" fill="none" stroke="#000000" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/>
+                  <!-- Arrowhead pointing into ENTRANCE -->
+                  <polygon points="195,644 182,635 193,628" fill="#000000"/>
+                  <g transform="translate(132, 548)">
+                    <rect x="-56" y="-11" width="112" height="20" rx="2" fill="#000000"/>
+                    <text x="0" y="3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#FFFFFF">GLIDE → ENTRANCE</text>
+                  </g>
+                </g>
+
+                <!-- ENTRANCE / CAMERA DEFAULT POSE MARKER -->
+                <g id="entranceMarker" transform="translate(195, 656)" pointer-events="none">
+                  <ellipse cx="0" cy="0" rx="30" ry="13" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                  <circle cx="0" cy="0" r="4" fill="#000000"/>
+                  <rect x="-74" y="16" width="148" height="18" rx="2" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                  <text x="0" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#000000">[ ENTRANCE · defaultPose ]</text>
+                </g>
+              </g>
+            </svg>
+
+            <!-- V1: PASSIVE ROOM TITLE PILL (Top-Left, pointer-events: none, dims to 45% on drag) -->
+            <div class="v-title-pill" id="titlePill" aria-hidden="true">
+              <span class="v-title-text">Master Room · Subang Jaya</span>
+              <span class="v-title-tag">3D</span>
+            </div>
+
+            <!-- FIRST-OPEN SWAY CUE (Only in First-Open Hint state) -->
+            <div class="v-sway-cue" id="swayCue" style="display: none;">◀ &nbsp; 1s subtle opening sway &nbsp; ▶</div>
+
+            <!-- V3: FIRST-OPEN GESTURE HINT PILL (Only in First-Open Hint state) -->
+            <div class="v-hint-pill" id="hintPill" style="display: none;">↔ Drag to look &nbsp;·&nbsp; Tap floor to walk</div>
+
+            <!-- V7: TRANSIENT MICRO-TOAST -->
+            <div class="v-toast" id="viewerToast" role="status" aria-live="polite">Returned to entrance</div>
+
+            <!-- V5 & V6: BOTTOM THUMB-ZONE HUD (Hidden during Loading / Expired / Error) -->
+            <div class="v-bottom-hud" id="bottomHud">
+              <div class="v-view-counter" id="viewCounter">24 views</div>
+              <button type="button" class="v-reset-btn" id="resetViewBtn" aria-label="Reset to entrance view" title="Reset to entrance view">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M4.5 8.5A6 6 0 1 1 5.6 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M4.5 4.2V8.8H9.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- OVERLAY STATE 1: LOADING (Poster LCP Backdrop + Deterministic Byte Progress) -->
+          <div class="v-overlay-screen" id="screenLoading" role="region" aria-label="Loading 3D Tour">
+            <div class="v-overlay-backdrop wf-crossed-box">
+              <span class="wf-crossed-label" style="margin-top: -280px;">[ ENTRANCE POSTER · poster.jpg · INSTANT LCP ]</span>
+            </div>
+            <div class="v-card">
+              <div class="wf-eyebrow">LOADING 3D ROOM TOUR</div>
+              <h2 style="margin: 4px 0 0; font-size: 16px; font-weight: 700; color: #000000;">Master Room · Subang Jaya</h2>
+              <div class="v-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" id="loadProgressBar">
+                <div class="v-progress-fill" id="loadProgressFill"></div>
+              </div>
+              <div class="v-progress-meta">
+                <span id="loadBytesText">3.4 / 5.3 MB</span>
+                <span id="loadPctText">64%</span>
+              </div>
+              <p style="margin: 10px 0 0; font-size: 12px; color: #666666;">Opens right here · No app download needed</p>
+              <button type="button" class="v-inline-link-btn" id="simulateFinishBtn">[Simulate Finish →]</button>
+            </div>
+          </div>
+
+          <!-- OVERLAY STATE 5A: EXPIRED LISTING (Post-6-Month Auto-Expiry) -->
+          <div class="v-overlay-screen" id="screenExpired" role="region" aria-label="Expired Tour Notice">
+            <div class="v-overlay-backdrop wf-crossed-box" style="background-color: #F4F4F4; opacity: 0.92;">
+              <span class="wf-crossed-label" style="margin-top: -330px;">[ DIMMED POSTER · EXPIRED TOUR ]</span>
+            </div>
+            <div class="v-card v-card-wide">
+              <div class="v-card-icon" aria-hidden="true">◷</div>
+              <h2 class="v-card-title">This 3D room tour has expired</h2>
+              <p class="v-card-body">
+                Room tours stay live for 6 months. Check the Facebook Marketplace or Mudah listing to see if this room is still available.
+              </p>
+              <div class="v-card-divider"></div>
+              <p style="margin: 0; font-size: 12px; color: #666666;">
+                Are you the landlord? Message us on WhatsApp to renew for RM20.
+              </p>
+            </div>
+          </div>
+
+          <!-- OVERLAY STATE 5B: CONNECTION / WEBGL ERROR (Graceful Fallback) -->
+          <div class="v-overlay-screen" id="screenError" role="region" aria-label="Connection or WebGL Error">
+            <div class="v-overlay-backdrop wf-crossed-box" style="background-color: #F4F4F4; opacity: 0.92;">
+              <span class="wf-crossed-label" style="margin-top: -350px;">[ DIMMED POSTER · FALLBACK READY ]</span>
+            </div>
+            <div class="v-card v-card-wide">
+              <div class="v-card-icon" aria-hidden="true">!</div>
+              <h2 class="v-card-title">Couldn't load the 3D view</h2>
+              <p class="v-card-body">
+                Your mobile connection dropped or this browser paused 3D graphics.
+              </p>
+              <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="wf-btn-primary wf-btn-full" id="errorRetryBtn">Tap to Retry</button>
+                <button type="button" class="wf-btn-secondary wf-btn-full" id="errorPosterBtn">View Entrance Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- STATIC POSTER FALLBACK (Triggered by "View Entrance Photo") -->
+          <div class="v-overlay-screen" id="screenStaticPoster" role="region" aria-label="Static Entrance Photo Fallback" style="padding: 0;">
+            <div class="wf-crossed-box" style="width: 100%; height: 100%; flex-direction: column; gap: 14px; padding-bottom: 48px;">
+              <span class="wf-crossed-label">[ STATIC ENTRANCE PHOTO · poster.jpg · 100% FALLBACK ]</span>
+              <span class="wf-crossed-label" style="font-size: 10px; color: #666666;">Master Room · Subang Jaya (Low-Bandwidth Static View)</span>
+              <button type="button" class="wf-btn-secondary" id="staticRetryBtn" style="margin-top: 8px;">Try 3D Tour Again</button>
+            </div>
+          </div>
+
+          <!-- NUMBERED UX ANNOTATION PINS (1-7, Visible when Annotations: ON) -->
+          <button type="button" class="anno-pin" data-anno="1" style="top: 4px; right: 12px;" aria-label="Annotation 1: In-App WebView Safe Frame">1</button>
+          <button type="button" class="anno-pin" data-anno="2" style="top: 16px; left: 236px;" aria-label="Annotation 2: Passive Room Title Pill">2</button>
+          <button type="button" class="anno-pin" data-anno="3" style="top: 424px; left: 196px;" aria-label="Annotation 3: Direct-Touch 360 and Floor-Tap A* Pathfinding">3</button>
+          <button type="button" class="anno-pin" data-anno="4" style="bottom: 138px; right: 24px;" aria-label="Annotation 4: Progressive Zero-Modal Gesture Hint">4</button>
+          <button type="button" class="anno-pin" data-anno="5" style="bottom: 84px; right: 12px;" aria-label="Annotation 5: Thumb-Zone Reset Entrance">5</button>
+          <button type="button" class="anno-pin" data-anno="6" style="bottom: 84px; left: 16px;" aria-label="Annotation 6: Subtle View Counter">6</button>
+          <button type="button" class="anno-pin" data-anno="7" style="top: 280px; left: 26px;" aria-label="Annotation 7: Instant Poster LCP and Graceful Recovery">7</button>
+        </div>
+
+        <!-- SIMULATED 34px HOME INDICATOR SAFE AREA -->
+        <div class="phone-home-indicator" aria-hidden="true">
+          <div class="phone-home-pill"></div>
+        </div>
+
+        <!-- ERGONOMIC GUIDES OVERLAY (Toggled via [Ergonomic Guides: ON]) -->
+        <div class="ergo-guides" aria-hidden="true">
+          <div class="ergo-band ergo-top-safe">
+            <span class="ergo-label-chip">WEBVIEW CHROME + SAFE TOP (0–76px)</span>
+          </div>
+          <div class="ergo-band ergo-thumb-zone">
+            <span class="ergo-label-chip">THUMB ZONE · BOTTOM 35% (y = 549–844px)</span>
+          </div>
+          <div class="ergo-band ergo-bottom-safe">
+            <span class="ergo-label-chip">SAFE-AREA-INSET-BOTTOM (34px)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-device-meta">
+        <span>TIP: Drag room horizontally · Tap floor rings · Tap [BED]/[DESK]</span>
+        <span id="dragReadout">YAW: 0°</span>
+      </div>
+    </section>
+
+    <!-- TOGGLEABLE UX RATIONALE SIDEBAR (Desktop >= 1024px / Mobile Bottom Sheet < 1024px) -->
+    <aside class="wb-sidebar" id="annotationSidebar" aria-label="UX Rationale Annotations">
+      <div class="wb-sidebar-header">
+        <h2 class="wb-sidebar-title">Product 01 · UX Rationale (7 Pins)</h2>
+        <button type="button" class="wb-sidebar-close" id="closeSidebarBtn" aria-label="Close UX Notes">✕</button>
+      </div>
+      <div class="wb-sidebar-list">
+        <button type="button" class="anno-card" data-anno="1">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">01</span>
+            <span class="anno-card-title">In-App WebView Safe Frame</span>
+          </div>
+          <p class="anno-card-body">Uses 100svh + env(safe-area-inset-top/bottom) + overscroll-behavior: none so WhatsApp/FB/Messenger browser bars and iOS home indicators never clip controls. No redundant app back button.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="2">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">02</span>
+            <span class="anno-card-title">Passive Room Title Pill (pointer-events: none)</span>
+          </div>
+          <p class="anno-card-body">Confirms listing identity (Master Room · Subang Jaya) then dims to 45% opacity during drag, keeping &gt;96% of the 3D canvas unobstructed.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="3">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">03</span>
+            <span class="anno-card-title">Direct-Touch 360° &amp; Floor-Tap A* Pathfinding</span>
+          </div>
+          <p class="anno-card-body">Follows Google Street View mobile ergonomics (no virtual joystick, no center VR reticle). Single floor tap raycasts Y=0 and glides via 2D A* + CatmullRomCurve3 around furniture obstacles ([BED], [DESK]).</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="4">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">04</span>
+            <span class="anno-card-title">Progressive Zero-Modal Gesture Hint</span>
+          </div>
+          <p class="anno-card-body">Subtle 1-second opening camera sway + fading "Drag to look · Tap floor to walk" pill replaces intrusive tutorial overlays and vanishes permanently on first touch.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="5">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">05</span>
+            <span class="anno-card-title">Thumb-Zone Reset Entrance (48×48px)</span>
+          </div>
+          <p class="anno-card-body">Anchored in bottom-right thumb zone (bottom 35% of screen), meeting Material 3 (48dp) and Apple HIG (44pt) hit targets with instant glide back to defaultPose.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="6">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">06</span>
+            <span class="anno-card-title">Subtle View Counter (24 views)</span>
+          </div>
+          <p class="anno-card-body">Low-contrast monospace counter in bottom-left balances the HUD, proves ROI to landlords, and adds subtle social proof without distracting renters (Cloudflare Workers + D1).</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="7">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">07</span>
+            <span class="anno-card-title">Instant Poster LCP &amp; Graceful Recovery</span>
+          </div>
+          <p class="anno-card-body">Loading state bridges with static poster.jpg + honest byte progress (MB/%). Error/expired states use plain human copy + 48px retry &amp; static photo fallback.</p>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile (<1024px) floating UX Notes trigger -->
+  <button type="button" class="wb-mobile-notes-btn" id="mobileNotesBtn">[? UX Notes]</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.getElementById('workbenchRoot');
+      var phoneFrame = document.getElementById('phoneFrame');
+      var stateMetaLabel = document.getElementById('stateMetaLabel');
+      var stateButtons = document.querySelectorAll('.wb-state-pill');
+      var toggleAnnotationsBtn = document.getElementById('toggleAnnotations');
+      var toggleErgoBtn = document.getElementById('toggleErgo');
+      var mobileNotesBtn = document.getElementById('mobileNotesBtn');
+      var closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+      var viewerCanvas = document.getElementById('viewerCanvas');
+      var roomScene = document.getElementById('roomScene');
+      var titlePill = document.getElementById('titlePill');
+      var swayCue = document.getElementById('swayCue');
+      var hintPill = document.getElementById('hintPill');
+      var bottomHud = document.getElementById('bottomHud');
+      var resetViewBtn = document.getElementById('resetViewBtn');
+      var viewerToast = document.getElementById('viewerToast');
+      var dragReadout = document.getElementById('dragReadout');
+
+      var astarLayer = document.getElementById('astarLayer');
+      var astarPathHalo = document.getElementById('astarPathHalo');
+      var astarPathLine = document.getElementById('astarPathLine');
+      var astarLabelGroup = document.getElementById('astarLabelGroup');
+      var astarLabelText = document.getElementById('astarLabelText');
+      var floorReticle = document.getElementById('floorReticle');
+      var resetTrajectoryLayer = document.getElementById('resetTrajectoryLayer');
+
+      var screenLoading = document.getElementById('screenLoading');
+      var screenExpired = document.getElementById('screenExpired');
+      var screenError = document.getElementById('screenError');
+      var screenStaticPoster = document.getElementById('screenStaticPoster');
+
+      var loadProgressBar = document.getElementById('loadProgressBar');
+      var loadProgressFill = document.getElementById('loadProgressFill');
+      var loadBytesText = document.getElementById('loadBytesText');
+      var loadPctText = document.getElementById('loadPctText');
+      var simulateFinishBtn = document.getElementById('simulateFinishBtn');
+      var errorRetryBtn = document.getElementById('errorRetryBtn');
+      var errorPosterBtn = document.getElementById('errorPosterBtn');
+      var staticRetryBtn = document.getElementById('staticRetryBtn');
+
+      var currentState = 'explore';
+      var currentYawPx = 0;
+      var toastTimer = null;
+      var loadAnimTimer = null;
+
+      /* Precomputed obstacle-avoiding 2D A* curved routes from [ENTRANCE] (195,650) */
+      var floorRoutes = {
+        window: {
+          x: 164,
+          y: 436,
+          d: 'M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436',
+          labelX: 112,
+          labelY: 556,
+          label: 'A* glide (0.9s)'
+        },
+        mid: {
+          x: 164,
+          y: 526,
+          d: 'M 195 650 C 180 612, 156 572, 164 526',
+          labelX: 132,
+          labelY: 590,
+          label: 'A* glide (0.6s)'
+        },
+        wardrobe: {
+          x: 88,
+          y: 596,
+          d: 'M 195 650 C 154 646, 118 630, 88 596',
+          labelX: 134,
+          labelY: 646,
+          label: 'A* glide (0.7s)'
+        },
+        footbed: {
+          x: 294,
+          y: 614,
+          d: 'M 195 650 C 232 644, 266 634, 294 614',
+          labelX: 254,
+          labelY: 646,
+          label: 'A* glide (0.5s)'
+        }
+      };
+
+      var stateLabels = {
+        loading: 'STATE: LOADING (POSTER LCP + BYTE PROGRESS)',
+        hint: 'STATE: FIRST-OPEN HINT (1s SWAY + FADING PILL)',
+        explore: 'STATE: ACTIVE EXPLORE (96.6% CLEAR)',
+        reset: 'STATE: RESET VIEW (RETURN TO ENTRANCE)',
+        expired: 'STATE: EXPIRED (POST-6-MONTH AUTO-EXPIRY)',
+        error: 'STATE: ERROR (HUMAN COPY + PHOTO FALLBACK)'
+      };
+
+      function showToast(message, persistent) {
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        viewerToast.textContent = message;
+        viewerToast.classList.add('is-visible');
+        if (!persistent) {
+          toastTimer = setTimeout(function () {
+            viewerToast.classList.remove('is-visible');
+          }, 1200);
+        }
+      }
+
+      function hideToast() {
+        if (toastTimer) {
+          clearTimeout(toastTimer);
+          toastTimer = null;
+        }
+        viewerToast.classList.remove('is-visible');
+      }
+
+      function setYaw(px) {
+        currentYawPx = Math.max(-36, Math.min(36, px));
+        roomScene.setAttribute('transform', 'translate(' + currentYawPx.toFixed(1) + ', 0)');
+        var deg = Math.round(currentYawPx * 1.25);
+        dragReadout.textContent = 'YAW: ' + (deg > 0 ? '+' : '') + deg + '°';
+      }
+
+      function selectFloorSpot(spotKey) {
+        var route = floorRoutes[spotKey];
+        if (!route) return;
+        astarPathHalo.setAttribute('d', route.d);
+        astarPathLine.setAttribute('d', route.d);
+        floorReticle.setAttribute('transform', 'translate(' + route.x + ', ' + route.y + ')');
+        astarLabelGroup.setAttribute('transform', 'translate(' + route.labelX + ', ' + route.labelY + ')');
+        astarLabelText.textContent = route.label;
+      }
+
+      function setLoadingProgress(pct) {
+        var clamped = Math.max(0, Math.min(100, pct));
+        var mb = ((clamped / 100) * 5.3).toFixed(1);
+        loadProgressFill.style.width = clamped + '%';
+        loadProgressBar.setAttribute('aria-valuenow', String(Math.round(clamped)));
+        loadBytesText.textContent = mb + ' / 5.3 MB';
+        loadPctText.textContent = Math.round(clamped) + '%';
+      }
+
+      function stopLoadingSimulation() {
+        if (loadAnimTimer) {
+          clearInterval(loadAnimTimer);
+          loadAnimTimer = null;
+        }
+      }
+
+      function setState(nextState) {
+        stopLoadingSimulation();
+        currentState = nextState;
+
+        stateButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-state') === nextState;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        stateMetaLabel.textContent = stateLabels[nextState] || '';
+
+        /* Reset all overlays & transient cues */
+        screenLoading.classList.remove('is-active');
+        screenExpired.classList.remove('is-active');
+        screenError.classList.remove('is-active');
+        screenStaticPoster.classList.remove('is-active');
+        swayCue.style.display = 'none';
+        hintPill.style.display = 'none';
+        roomScene.classList.remove('is-swaying');
+        resetViewBtn.classList.remove('is-active');
+        resetTrajectoryLayer.style.display = 'none';
+        astarLayer.style.display = 'none';
+        bottomHud.style.display = 'flex';
+        titlePill.style.display = 'inline-flex';
+        hideToast();
+
+        if (nextState === 'loading') {
+          setLoadingProgress(64);
+          screenLoading.classList.add('is-active');
+          bottomHud.style.display = 'none';
+          titlePill.style.display = 'none';
+        } else if (nextState === 'hint') {
+          setYaw(0);
+          swayCue.style.display = 'block';
+          hintPill.style.display = 'block';
+          roomScene.classList.add('is-swaying');
+        } else if (nextState === 'explore') {
+          astarLayer.style.display = 'block';
+        } else if (nextState === 'reset') {
+          setYaw(0);
+          resetViewBtn.classList.add('is-active');
+          resetTrajectoryLayer.style.display = 'block';
+          showToast('Returned to entrance', true);
+        } else if (nextState === 'expired') {
+          screenExpired.classList.add('is-active');
+          bottomHud.style.display = 'none';
+          titlePill.style.display = 'none';
+        } else if (nextState === 'error') {
+          screenError.classList.add('is-active');
+          bottomHud.style.display = 'none';
+          titlePill.style.display = 'none';
+        }
+      }
+
+      /* State Switcher Pills */
+      stateButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setState(btn.getAttribute('data-state'));
+        });
+      });
+
+      /* Loading: [Simulate Finish ->] */
+      simulateFinishBtn.addEventListener('click', function () {
+        stopLoadingSimulation();
+        var pct = 64;
+        loadAnimTimer = setInterval(function () {
+          pct += 9;
+          if (pct >= 100) {
+            setLoadingProgress(100);
+            stopLoadingSimulation();
+            setTimeout(function () {
+              setState('hint');
+            }, 220);
+          } else {
+            setLoadingProgress(pct);
+          }
+        }, 65);
+      });
+
+      /* Error State Actions */
+      errorRetryBtn.addEventListener('click', function () {
+        setState('loading');
+        setLoadingProgress(18);
+        var pct = 18;
+        loadAnimTimer = setInterval(function () {
+          pct += 14;
+          if (pct >= 100) {
+            setLoadingProgress(100);
+            stopLoadingSimulation();
+            setTimeout(function () {
+              setState('hint');
+            }, 200);
+          } else {
+            setLoadingProgress(pct);
+          }
+        }, 75);
+      });
+
+      errorPosterBtn.addEventListener('click', function () {
+        screenError.classList.remove('is-active');
+        screenStaticPoster.classList.add('is-active');
+        stateMetaLabel.textContent = 'STATE: STATIC ENTRANCE PHOTO FALLBACK';
+      });
+
+      staticRetryBtn.addEventListener('click', function () {
+        setState('loading');
+      });
+
+      /* Reset Entrance Button */
+      resetViewBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setState('reset');
+      });
+
+      /* Floor Hotspots & Obstacle Taps + Drag-to-Look Perspective Shift */
+      var isPointerDown = false;
+      var activePointerId = null;
+      var hasCaptured = false;
+      var startX = 0;
+      var startY = 0;
+      var startYaw = 0;
+      var movedEnough = false;
+      var downInteractiveTarget = null;
+      var lastTapTimestamp = 0;
+
+      function handleRoomTap(targetEl) {
+        if (!targetEl) return;
+        var now = Date.now();
+        if (now - lastTapTimestamp < 80) return;
+
+        var spotEl = targetEl.closest ? targetEl.closest('[data-hotspot], [data-spot], .wf-hotspot') : null;
+        if (spotEl) {
+          lastTapTimestamp = now;
+          if (currentState === 'hint' || currentState === 'reset') {
+            setState('explore');
+          }
+          if (currentState === 'explore') {
+            selectFloorSpot(spotEl.getAttribute('data-hotspot') || spotEl.getAttribute('data-spot'));
+          }
+          return;
+        }
+
+        var obsEl = targetEl.closest ? targetEl.closest('[data-obstacle], .wf-obstacle') : null;
+        if (obsEl) {
+          lastTapTimestamp = now;
+          if (currentState === 'hint') {
+            setState('explore');
+          }
+          if (currentState === 'explore' || currentState === 'reset') {
+            showToast('Walkable floor area only', false);
+          }
+        }
+      }
+
+      document.querySelectorAll('.wf-hotspot').forEach(function (spot) {
+        spot.addEventListener('click', function (e) {
+          if (movedEnough) return;
+          e.stopPropagation();
+          handleRoomTap(spot);
+        });
+      });
+
+      document.querySelectorAll('.wf-obstacle').forEach(function (obs) {
+        obs.addEventListener('click', function (e) {
+          if (movedEnough) return;
+          e.stopPropagation();
+          handleRoomTap(obs);
+        });
+      });
+
+      /* Drag-to-Look Perspective Shift + Auto-Dimming Title Pill (only captures after >8px drag) */
+      viewerCanvas.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && e.target.closest('button')) return;
+        if (currentState === 'hint') {
+          setState('explore');
+        }
+        if (currentState !== 'explore' && currentState !== 'reset') return;
+        isPointerDown = true;
+        activePointerId = e.pointerId;
+        hasCaptured = false;
+        movedEnough = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        startYaw = currentYawPx;
+        downInteractiveTarget = e.target;
+      });
+
+      viewerCanvas.addEventListener('pointermove', function (e) {
+        if (!isPointerDown) return;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        if (!movedEnough && Math.hypot(dx, dy) >= 10) {
+          movedEnough = true;
+          viewerCanvas.classList.add('is-dragging');
+          if (!hasCaptured && viewerCanvas.setPointerCapture && activePointerId != null) {
+            try {
+              viewerCanvas.setPointerCapture(activePointerId);
+              hasCaptured = true;
+            } catch (err) {}
+          }
+        }
+        if (movedEnough) {
+          titlePill.classList.add('is-dimmed');
+          if (currentState === 'reset') {
+            setState('explore');
+          }
+          setYaw(startYaw + dx * 0.45);
+        }
+      });
+
+      function endDrag(e) {
+        if (!isPointerDown) return;
+        var wasDrag = movedEnough;
+        var tapTarget = downInteractiveTarget || (e && e.target);
+        if (hasCaptured && viewerCanvas.releasePointerCapture && activePointerId != null) {
+          try { viewerCanvas.releasePointerCapture(activePointerId); } catch (err) {}
+        }
+        isPointerDown = false;
+        activePointerId = null;
+        hasCaptured = false;
+        downInteractiveTarget = null;
+        viewerCanvas.classList.remove('is-dragging');
+        titlePill.classList.remove('is-dimmed');
+        if (!wasDrag && e && e.type === 'pointerup') {
+          handleRoomTap(tapTarget);
+        }
+        setTimeout(function () { movedEnough = false; }, 50);
+      }
+
+      viewerCanvas.addEventListener('pointerup', endDrag);
+      viewerCanvas.addEventListener('pointercancel', endDrag);
+
+      /* Annotations Toggle + Pin/Card Sync (Default: OFF) */
+      var annotationsOn = false;
+      function setAnnotations(on) {
+        annotationsOn = on;
+        root.classList.toggle('show-annotations', on);
+        toggleAnnotationsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        toggleAnnotationsBtn.textContent = on ? '[Annotations: ON]' : '[Annotations: OFF]';
+      }
+
+      toggleAnnotationsBtn.addEventListener('click', function () {
+        setAnnotations(!annotationsOn);
+      });
+
+      mobileNotesBtn.addEventListener('click', function () {
+        setAnnotations(!annotationsOn);
+      });
+
+      closeSidebarBtn.addEventListener('click', function () {
+        setAnnotations(false);
+      });
+
+      function highlightAnnotation(num) {
+        document.querySelectorAll('.anno-pin, .anno-card').forEach(function (el) {
+          el.classList.toggle('is-highlighted', el.getAttribute('data-anno') === num);
+        });
+        var matchingCard = document.querySelector('.anno-card[data-anno="' + num + '"]');
+        if (matchingCard && matchingCard.scrollIntoView) {
+          matchingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+
+      document.querySelectorAll('.anno-pin, .anno-card').forEach(function (el) {
+        el.addEventListener('click', function () {
+          highlightAnnotation(el.getAttribute('data-anno'));
+        });
+      });
+
+      /* Ergonomic Guides Toggle (Default: OFF) */
+      var ergoOn = false;
+      toggleErgoBtn.addEventListener('click', function () {
+        ergoOn = !ergoOn;
+        phoneFrame.classList.toggle('show-ergo', ergoOn);
+        toggleErgoBtn.setAttribute('aria-pressed', ergoOn ? 'true' : 'false');
+        toggleErgoBtn.textContent = ergoOn ? '[Ergonomic Guides: ON]' : '[Ergonomic Guides: OFF]';
+      });
+
+      /* Initialize default view */
+      selectFloorSpot('window');
+      setState('explore');
+    })();
+  </script>
+</body>
+</html>

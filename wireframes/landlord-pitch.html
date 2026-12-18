@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>02 · Landlord Sales Pitch Wireframe (Scroll-to-3D · 390×844 Pure Monochrome)</title>
+  <link rel="stylesheet" href="wireframe.css">
+</head>
+<body>
+  <!-- TOP DESKTOP REVIEW WORKBENCH BAR -->
+  <header class="wb-bar" aria-label="Wireframe Review Workbench">
+    <nav class="wb-group" aria-label="Product Switcher">
+      <a class="wb-nav-link" href="index.html">Hub</a>
+      <a class="wb-nav-link" href="renter-viewer.html">01 · Renter 3D Viewer</a>
+      <a class="wb-nav-link is-active" href="landlord-pitch.html" aria-current="page">02 · Landlord Pitch Page</a>
+    </nav>
+
+    <div class="wb-group" role="tablist" aria-label="Quick-Jump Page States">
+      <button type="button" class="wb-state-pill is-active" data-jump="hero" role="tab" aria-selected="true">Top Hero</button>
+      <button type="button" class="wb-state-pill" data-jump="scroll50" role="tab" aria-selected="false">Scroll-to-3D (50%)</button>
+      <button type="button" class="wb-state-pill" data-jump="locked3d" role="tab" aria-selected="false">Tap to Explore (Locked 3D)</button>
+      <button type="button" class="wb-state-pill" data-jump="pricing" role="tab" aria-selected="false">Pricing &amp; FAQ</button>
+    </div>
+
+    <div class="wb-group" aria-label="Inspection Toggles">
+      <button type="button" id="toggleAnnotations" class="wb-toggle-btn" aria-pressed="false">[Annotations: OFF]</button>
+      <button type="button" id="toggleErgo" class="wb-toggle-btn" aria-pressed="false">[Ergonomic Guides: OFF]</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE: 390x844 PHONE FRAME + TOGGLEABLE UX RATIONALE SIDEBAR -->
+  <main class="wb-workspace" id="workbenchRoot">
+    <section class="wb-stage-col" aria-label="Mobile Device Preview">
+      <div class="wb-device-meta">
+        <span>390×844px · SCROLLABLE IN-APP WEBVIEW</span>
+        <span id="pitchMetaLabel">SCROLL: 0px · MODE: PAGE SCROLL</span>
+      </div>
+
+      <div class="phone-frame" id="phoneFrame">
+        <!-- SIMULATED SYSTEM STATUS BAR (32px) -->
+        <div class="phone-status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <span class="phone-status-icons">
+            <span>5G</span>
+            <span>[||||]</span>
+            <span>[===]</span>
+          </span>
+        </div>
+
+        <!-- SIMULATED WHATSAPP / MESSENGER / FB IN-APP WEBVIEW BAR (44px) -->
+        <div class="phone-webview-bar" aria-hidden="true">
+          <span class="webview-sys-icon">✕</span>
+          <span class="webview-url">
+            <svg width="10" height="12" viewBox="0 0 10 12" fill="none" aria-hidden="true">
+              <rect x="1.5" y="5.5" width="7" height="5.5" stroke="#666666" stroke-width="1.2"/>
+              <path d="M3 5.5V3.5C3 2.4 3.9 1.5 5 1.5C6.1 1.5 7 2.4 7 3.5V5.5" stroke="#666666" stroke-width="1.2"/>
+            </svg>
+            <span>rental3dtours.my/demo</span>
+          </span>
+          <span class="webview-sys-icon">⋯</span>
+        </div>
+
+        <!-- LIVE 100svh WEBVIEW APP SURFACE (768px) -->
+        <div class="phone-app" id="phoneApp">
+          <!-- ACTUAL SCROLLABLE MOBILE PAGE VIEWPORT -->
+          <div class="pitch-scroll-container" id="pitchScroll">
+
+            <!-- SECTION 1: ABOVE-THE-FOLD HERO & FLAT-LISTING ANCHOR -->
+            <section class="pitch-hero" id="secHero" aria-labelledby="heroH1">
+              <button type="button" class="anno-pin" data-anno="1" style="top: 14px; right: 14px;" aria-label="Annotation 1: Under-3s Outcome Hero">1</button>
+              <div class="wf-eyebrow">FOR FB MARKETPLACE &amp; MUDAH LANDLORDS</div>
+              <h1 class="pitch-h1" id="heroH1">Rent your room faster. Cut wasted viewings.</h1>
+              <p class="pitch-subhead">
+                Turn a 60-second phone video into a walkthrough renters explore before messaging you.
+              </p>
+
+              <!-- Familiar FB Marketplace / Mudah Flat Listing Card -->
+              <article class="listing-card" aria-label="Example Flat Listing Card">
+                <div class="listing-media wf-crossed-box">
+                  <span class="listing-tag-left">[ FLAT LISTING PHOTO ]</span>
+                  <span class="listing-tag-right">[ 3D Ready · 4.8 MB ]</span>
+                  <span class="wf-crossed-label">[ poster.jpg · Looks like a normal listing ]</span>
+                </div>
+                <div class="listing-meta">
+                  <div class="listing-price-row">
+                    <span class="listing-price">RM750 / month</span>
+                    <span class="listing-age">Listed 14 days ago</span>
+                  </div>
+                  <div class="listing-room-name">Master Room (Private Bath) · Subang Jaya</div>
+                </div>
+              </article>
+
+              <p class="hero-scroll-prompt">↓ Scroll down to watch this photo turn 3D</p>
+            </section>
+
+            <!-- SECTION 2: SCROLL-TO-3D SCROLLYTELLING STAGE (~180% TRACK HEIGHT) -->
+            <section class="scroll3d-track" id="secScroll3d" aria-label="Scroll-to-3D Interactive Demonstration">
+              <div class="scroll3d-sticky" id="scroll3dSticky">
+                <button type="button" class="anno-pin" data-anno="2" style="top: 52px; left: 10px;" aria-label="Annotation 2: Anti-Scrolljacking Scroll-to-3D Stage">2</button>
+                <button type="button" class="anno-pin" data-anno="3" style="bottom: 102px; right: 10px;" aria-label="Annotation 3: Explicit Opt-In Tap to Explore Lock">3</button>
+
+                <!-- Normalized Scroll Progress Rail + Escape Hatch -->
+                <div class="scroll3d-header">
+                  <div class="scroll3d-rail-wrap">
+                    <div class="scroll3d-rail-labels">
+                      <span>Photo → Live 3D</span>
+                      <span id="scroll3dPctLabel">Scroll: 0%</span>
+                    </div>
+                    <div class="scroll3d-rail-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scroll3dProgressBar">
+                      <div class="scroll3d-rail-fill" id="scroll3dRailFill"></div>
+                    </div>
+                  </div>
+                  <button type="button" class="scroll3d-skip-btn" id="skipDemoBtn">Skip demo ↓</button>
+                </div>
+
+                <!-- 3D Viewport (CRITICAL: pointer-events: none during normal vertical scroll!) -->
+                <div class="scroll3d-stage" id="scroll3dStage">
+                  <!-- Flat Photo Layer (0% -> 35%) -->
+                  <div class="scroll3d-layer-flat wf-crossed-box" id="scroll3dFlatLayer" style="border: none;">
+                    <span class="wf-crossed-label">[ FLAT LISTING PHOTO · 1 Static Angle ]</span>
+                  </div>
+
+                  <!-- Architectural 3D Wireframe Room Layer (Cross-fades in & dollies with scroll) -->
+                  <div class="scroll3d-layer-room" id="scroll3dRoomLayer">
+                    <svg width="100%" height="100%" viewBox="0 0 358 396" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <rect x="0" y="0" width="358" height="396" fill="#F4F4F4"/>
+                      <polygon points="-20,0 378,0 294,96 64,96" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                      <rect x="64" y="96" width="230" height="148" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                      <polygon points="-20,0 64,96 64,244 -20,360" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                      <polygon points="378,0 294,96 294,244 378,360" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                      <polygon points="64,244 294,244 378,360 378,396 -20,396 -20,360" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+
+                      <!-- Window -->
+                      <rect x="124" y="114" width="110" height="76" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                      <line x1="179" y1="114" x2="179" y2="190" stroke="#111111" stroke-width="1"/>
+                      <line x1="124" y1="152" x2="234" y2="152" stroke="#BDBDBD" stroke-width="1"/>
+                      <text x="179" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#111111">[ WINDOW ]</text>
+
+                      <!-- Floor Grid -->
+                      <g stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4">
+                        <line x1="110" y1="244" x2="40" y2="396"/>
+                        <line x1="179" y1="244" x2="179" y2="396"/>
+                        <line x1="248" y1="244" x2="318" y2="396"/>
+                        <line x1="42" y1="278" x2="316" y2="278"/>
+                        <line x1="14" y1="318" x2="344" y2="318"/>
+                        <line x1="-10" y1="362" x2="368" y2="362"/>
+                      </g>
+
+                      <!-- Desk Wireframe -->
+                      <polygon points="44,252 106,252 92,298 20,298" fill="#F4F4F4" stroke="#111111" stroke-width="1.2"/>
+                      <text x="64" y="280" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" font-weight="700" fill="#111111">[DESK]</text>
+
+                      <!-- Bed Wireframe -->
+                      <polygon points="184,234 304,234 338,312 204,312" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                      <polygon points="204,312 338,312 338,342 204,342" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                      <line x1="184" y1="234" x2="338" y2="312" stroke="#BDBDBD" stroke-width="1"/>
+                      <line x1="304" y1="234" x2="204" y2="312" stroke="#BDBDBD" stroke-width="1"/>
+                      <rect x="224" y="264" width="66" height="18" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                      <text x="257" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#000000">[ BED ]</text>
+
+                      <!-- Inert status tag -->
+                      <rect x="86" y="14" width="186" height="22" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                      <text x="179" y="28" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#111111">LIVE 3D STAGE · SCROLL-LINKED</text>
+                    </svg>
+                  </div>
+
+                  <!-- Explicit Opt-In CTA (Reveals at scroll progress >= 80%, pointer-events: auto ONLY when ready) -->
+                  <div class="scroll3d-optin-wrap" id="scroll3dOptIn">
+                    <button type="button" class="wf-btn-primary" id="tapToExploreBtn" style="padding: 0 20px;">
+                      ⌖ Tap to Explore Room in 3D
+                    </button>
+                    <div class="scroll3d-optin-micro">Locks page scroll so you can drag 360° &amp; tap floor</div>
+                  </div>
+                </div>
+
+                <!-- Dynamic Stage Caption -->
+                <div class="scroll3d-caption" id="scroll3dCaption">
+                  Step 1: What renters normally see — 1 flat angle.
+                </div>
+              </div>
+            </section>
+
+            <!-- SECTION 3: BEFORE vs. AFTER FRICTION COMPARISON -->
+            <section class="pitch-section" id="secBeforeAfter" aria-labelledby="compareHeading">
+              <button type="button" class="anno-pin" data-anno="5" style="top: 30px; right: 14px;" aria-label="Annotation 5: Stacked Before/After and 3-Step Workflow">5</button>
+              <h2 class="pitch-h2" id="compareHeading">Why flat photos stall listings</h2>
+              <div class="compare-stack">
+                <article class="compare-card compare-card-before">
+                  <div class="compare-tag" style="color: #666666;">[ BEFORE ] FLAT PHOTOS ONLY</div>
+                  <ul class="compare-list">
+                    <li><span class="compare-mark">×</span><span>15+ "still available?" chats asking for more room angles</span></li>
+                    <li><span class="compare-mark">×</span><span>Wasted evening trips for viewers who reject the size in 10 seconds</span></li>
+                    <li><span class="compare-mark">×</span><span>Your post looks identical to 100 other listings on Mudah &amp; FB</span></li>
+                  </ul>
+                </article>
+
+                <article class="compare-card compare-card-after">
+                  <div class="compare-tag" style="color: #000000;">[ AFTER ] 3D WALKTHROUGH LINK</div>
+                  <ul class="compare-list">
+                    <li><span class="compare-mark">✓</span><span>Renters walk the room on their phone before asking to view</span></li>
+                    <li><span class="compare-mark">✓</span><span>Only pre-qualified, serious tenants book an in-person visit</span></li>
+                    <li><span class="compare-mark">✓</span><span>Opens straight inside WhatsApp &amp; Messenger — zero app install</span></li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+
+            <!-- SECTION 4: 3-STEP WHATSAPP DOCUMENT WORKFLOW -->
+            <section class="pitch-section" id="secWorkflow" aria-labelledby="workflowHeading">
+              <h2 class="pitch-h2" id="workflowHeading">How it works (zero tech needed)</h2>
+              <p class="workflow-subhead">All done over WhatsApp. No photographer visits.</p>
+
+              <ol class="timeline-list">
+                <li class="timeline-step">
+                  <span class="timeline-num" aria-hidden="true">01</span>
+                  <div class="timeline-body">
+                    <h3>Send a 60s phone video via WhatsApp Document</h3>
+                    <p>Walk slowly along the walls with lights on and send as a WhatsApp Document so video stays sharp. We send a 4-tip guide.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-num" aria-hidden="true">02</span>
+                  <div class="timeline-body">
+                    <h3>Preview your live 3D link in 48–72 hours</h3>
+                    <p>Open the tour on your phone and walk through it yourself before paying.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-num" aria-hidden="true">03</span>
+                  <div class="timeline-body">
+                    <h3>Pay RM50 via DuitNow &amp; share</h3>
+                    <p>Happy with the tour? Scan DuitNow QR (RM50 flat) and start sending the link to renters.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+            <!-- SECTION 5: FB MARKETPLACE & MUDAH LINK-SAFETY PROOF -->
+            <section class="safety-box" id="secLinkSafety" aria-labelledby="safetyHeading">
+              <button type="button" class="anno-pin" data-anno="6" style="top: 12px; right: 12px;" aria-label="Annotation 6: FB Marketplace Link-Safety Proof">6</button>
+              <div class="wf-eyebrow">BUILT FOR FB MARKETPLACE &amp; MUDAH RULES</div>
+              <h2 class="pitch-h3" id="safetyHeading" style="margin-top: 4px; color: #000000;">Never get shadowbanned for posting links</h2>
+              <p style="margin: 8px 0 0; font-size: 13px; color: #111111;">
+                Facebook Marketplace hides posts with external URLs. Every RM50 order includes a ready-to-upload cover photo badge + QR image — renters PM you, and you reply with the clickable 3D link.
+              </p>
+
+              <div class="safety-mockup">
+                <div class="safety-photo-frame wf-crossed-box">
+                  <span class="wf-crossed-label" style="margin-top: -24px;">[ COVER PHOTO · listing-badge.png ]</span>
+                  <div class="safety-banner-strip">3D WALKTHROUGH AVAILABLE — PM FOR LINK</div>
+                  <div class="safety-qr-inset" aria-label="QR Code Deliverable Placeholder">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                      <rect x="1" y="1" width="8" height="8" stroke="#000000" stroke-width="2"/>
+                      <rect x="4" y="4" width="2" height="2" fill="#000000"/>
+                      <rect x="17" y="1" width="8" height="8" stroke="#000000" stroke-width="2"/>
+                      <rect x="20" y="4" width="2" height="2" fill="#000000"/>
+                      <rect x="1" y="17" width="8" height="8" stroke="#000000" stroke-width="2"/>
+                      <rect x="4" y="20" width="2" height="2" fill="#000000"/>
+                      <rect x="12" y="12" width="4" height="4" fill="#000000"/>
+                      <rect x="18" y="14" width="3" height="3" fill="#000000"/>
+                      <rect x="13" y="19" width="5" height="3" fill="#000000"/>
+                      <rect x="20" y="20" width="4" height="4" fill="#000000"/>
+                    </svg>
+                    <span>QR</span>
+                  </div>
+                </div>
+                <div class="safety-caption">Included files: listing-badge.png + qr.png</div>
+              </div>
+            </section>
+
+            <!-- SECTION 6: TRANSPARENT RM50 / RM70 PRICING CARD -->
+            <section class="pricing-card" id="secPricing" aria-labelledby="pricingHeading">
+              <button type="button" class="anno-pin" data-anno="7" style="top: 14px; right: 14px;" aria-label="Annotation 7: Transparent Flat Pricing and Collapsed FAQ">7</button>
+              <div class="wf-eyebrow" id="pricingHeading">ONE-TIME PAYMENT · NO SUBSCRIPTION</div>
+
+              <div class="pricing-lockup">
+                <span class="pricing-amount">RM50</span>
+                <span class="pricing-unit">/ room (any size)</span>
+              </div>
+              <div class="pricing-subbadge">Includes 6 months live hosting</div>
+
+              <ul class="pricing-checklist">
+                <li><span class="compare-mark">✓</span><span>Live mobile 3D room link (WhatsApp &amp; Messenger ready)</span></li>
+                <li><span class="compare-mark">✓</span><span>FB Marketplace / Mudah "PM for Link" cover badge</span></li>
+                <li><span class="compare-mark">✓</span><span>Shareable QR code image for chats &amp; flyers</span></li>
+                <li><span class="compare-mark">✓</span><span>Subtle renter view counter to track listing interest</span></li>
+                <li><span class="compare-mark">✓</span><span>48–72 hour turnaround (usually ~24 hours)</span></li>
+              </ul>
+
+              <div class="pricing-addon">
+                <strong>Need 1 full year?</strong> Add +RM20 (RM70 total) for 12 months live hosting.
+              </div>
+
+              <button type="button" class="wf-btn-primary wf-btn-full wa-cta-trigger" style="margin-top: 16px;">
+                Send My Room Video on WhatsApp →
+              </button>
+              <p class="pricing-reassurance">
+                Pay via DuitNow QR after previewing · Auto-expires cleanly after 6 months
+              </p>
+            </section>
+
+            <!-- SECTION 7: 4-ITEM COLLAPSED OBJECTION FAQ -->
+            <section class="pitch-section" id="secFaq" aria-labelledby="faqHeading" style="padding-left: 0; padding-right: 0;">
+              <h2 class="pitch-h2" id="faqHeading" style="padding: 0 16px;">Quick questions</h2>
+              <div class="faq-list">
+                <details class="faq-item">
+                  <summary class="faq-summary">
+                    <span>Do renters need to download an app?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="faq-answer">
+                    No. The link opens directly inside WhatsApp, Messenger, Safari, or Chrome — only 3–8 MB on mobile 4G.
+                  </p>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-summary">
+                    <span>Do I need an iPhone or special 360° camera?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="faq-answer">
+                    No. Any normal Android or iPhone works. If your phone has a 0.5x ultrawide lens, it works even better — we send a 4-tip filming guide on WhatsApp.
+                  </p>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-summary">
+                    <span>Will Facebook Marketplace block or hide my listing?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="faq-answer">
+                    No. Never paste raw links in your FB description. Upload our included 'PM for 3D Link' cover photo and send the clickable tour directly in chat.
+                  </p>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-summary">
+                    <span>What happens after 6 months? Any hidden fees?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <p class="faq-answer">
+                    Zero hidden fees or auto-renewals. After 6 months the link expires cleanly unless you extend to 1 year for +RM20.
+                  </p>
+                </details>
+              </div>
+            </section>
+
+            <!-- SECTION 8: MINIMAL FOOTER + 112px CLEARANCE ABOVE STICKY BAR -->
+            <footer class="pitch-footer">
+              <div class="pitch-footer-brand">Rental 3D Tours · Malaysia</div>
+              <div class="pitch-footer-meta">Built for single rooms &amp; studios on FB Marketplace &amp; Mudah.my · Turnaround 48–72h</div>
+            </footer>
+          </div>
+
+          <!-- PERSISTENT STICKY BOTTOM WHATSAPP BAR (Auto-hides in Locked 3D Mode) -->
+          <div class="pitch-sticky-bar" id="stickyWaBar" role="region" aria-label="Quick WhatsApp Start">
+            <button type="button" class="anno-pin" data-anno="8" style="top: -12px; left: 16px;" aria-label="Annotation 8: Sticky Thumb-Zone WhatsApp Bar">8</button>
+            <div class="sticky-price-col">
+              <div class="sticky-price-main">RM50 flat</div>
+              <div class="sticky-price-sub">6 months live</div>
+            </div>
+            <div class="sticky-cta-col">
+              <button type="button" class="wf-btn-primary wf-btn-full wa-cta-trigger">WhatsApp to Start →</button>
+            </div>
+          </div>
+
+          <!-- INTERACTIVE STATE 2B: LOCKED FULL-VIEWPORT 3D EXPLORE MODE -->
+          <div class="locked-3d-overlay" id="locked3dOverlay" role="dialog" aria-modal="true" aria-label="Locked Full-Viewport 3D Explore Mode">
+            <div class="viewer-canvas-wrap" id="lockedCanvas" aria-label="Interactive locked 3D room demo. Drag horizontally to look or tap floor to walk.">
+              <svg class="viewer-svg-stage" viewBox="0 0 390 768" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive architectural 3D bedroom wireframe">
+                <rect x="0" y="0" width="390" height="768" fill="#F4F4F4"/>
+                <g id="lockedRoomScene">
+                  <polygon points="-70,0 460,0 326,158 64,158" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                  <rect x="64" y="158" width="262" height="248" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                  <polygon points="-70,0 64,158 64,406 -70,636" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                  <polygon points="460,0 326,158 326,406 460,636" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                  <polygon points="64,406 326,406 460,636 460,768 -70,768 -70,636" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+
+                  <!-- Window -->
+                  <rect x="132" y="190" width="126" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                  <line x1="195" y1="190" x2="195" y2="304" stroke="#111111" stroke-width="1"/>
+                  <line x1="132" y1="247" x2="258" y2="247" stroke="#BDBDBD" stroke-width="1"/>
+                  <rect x="155" y="236" width="80" height="22" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="1"/>
+                  <text x="195" y="250" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#111111">[ WINDOW ]</text>
+
+                  <!-- Floor grid -->
+                  <g stroke="#BDBDBD" stroke-width="1" stroke-dasharray="4 4">
+                    <line x1="108" y1="406" x2="22" y2="768"/>
+                    <line x1="152" y1="406" x2="108" y2="768"/>
+                    <line x1="195" y1="406" x2="195" y2="768"/>
+                    <line x1="238" y1="406" x2="282" y2="768"/>
+                    <line x1="282" y1="406" x2="368" y2="768"/>
+                    <line x1="40" y1="448" x2="350" y2="448"/>
+                    <line x1="12" y1="496" x2="378" y2="496"/>
+                    <line x1="-22" y1="554" x2="412" y2="554"/>
+                    <line x1="-58" y1="620" x2="448" y2="620"/>
+                  </g>
+
+                  <!-- Desk obstacle -->
+                  <g class="locked-obstacle" data-obstacle="DESK" style="cursor: not-allowed;">
+                    <polygon points="40,420 118,420 100,482 10,482" fill="#F4F4F4" stroke="#111111" stroke-width="1.5"/>
+                    <polygon points="40,466 118,466 100,536 10,536" fill="#E5E5E5" stroke="#111111" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <rect x="20" y="440" width="88" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                    <text x="64" y="453" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#111111" pointer-events="none">[DESK · Obstacle]</text>
+                  </g>
+
+                  <!-- Bed obstacle -->
+                  <g class="locked-obstacle" data-obstacle="BED" style="cursor: not-allowed;">
+                    <polygon points="200,412 342,412 386,526 220,526" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                    <polygon points="220,526 386,526 386,574 220,574" fill="#E5E5E5" stroke="#111111" stroke-width="1.5"/>
+                    <line x1="200" y1="412" x2="386" y2="526" stroke="#BDBDBD" stroke-width="1"/>
+                    <line x1="342" y1="412" x2="220" y2="526" stroke="#BDBDBD" stroke-width="1"/>
+                    <rect x="228" y="438" width="112" height="24" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+                    <text x="284" y="454" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#000000" pointer-events="none">[ BED · Obstacle ]</text>
+                  </g>
+
+                  <!-- Floor hotspots -->
+                  <g class="locked-hotspot" data-hotspot="window" data-spot="window" style="cursor: pointer;">
+                    <ellipse cx="164" cy="436" rx="26" ry="14" fill="rgba(255,255,255,0.8)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="164" cy="436" r="2.5" fill="#666666" pointer-events="none"/>
+                  </g>
+                  <g class="locked-hotspot" data-hotspot="mid" data-spot="mid" style="cursor: pointer;">
+                    <ellipse cx="164" cy="526" rx="28" ry="15" fill="rgba(255,255,255,0.8)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="164" cy="526" r="2.5" fill="#666666" pointer-events="none"/>
+                  </g>
+                  <g class="locked-hotspot" data-hotspot="wardrobe" data-spot="wardrobe" style="cursor: pointer;">
+                    <ellipse cx="88" cy="596" rx="30" ry="16" fill="rgba(255,255,255,0.8)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="88" cy="596" r="2.5" fill="#666666" pointer-events="none"/>
+                  </g>
+                  <g class="locked-hotspot" data-hotspot="footbed" data-spot="footbed" style="cursor: pointer;">
+                    <ellipse cx="294" cy="614" rx="30" ry="16" fill="rgba(255,255,255,0.8)" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+                    <circle cx="294" cy="614" r="2.5" fill="#666666" pointer-events="none"/>
+                  </g>
+
+                  <!-- Dynamic A* Path + Floor Reticle -->
+                  <g pointer-events="none">
+                    <path id="lockedAstarHalo" d="M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+                    <path id="lockedAstarLine" d="M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436" fill="none" stroke="#111111" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+                    <g id="lockedReticle" transform="translate(164, 436)">
+                      <ellipse cx="0" cy="0" rx="24" ry="13" fill="none" stroke="#FFFFFF" stroke-width="4.5"/>
+                      <ellipse cx="0" cy="0" rx="24" ry="13" fill="none" stroke="#111111" stroke-width="1.8" stroke-dasharray="5 3"/>
+                      <ellipse cx="0" cy="0" rx="13" ry="7" fill="rgba(255,255,255,0.85)" stroke="#111111" stroke-width="1.5"/>
+                      <circle cx="0" cy="0" r="3.5" fill="#000000"/>
+                    </g>
+                  </g>
+
+                  <!-- Entrance marker -->
+                  <g transform="translate(195, 656)" pointer-events="none">
+                    <ellipse cx="0" cy="0" rx="28" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.5"/>
+                    <circle cx="0" cy="0" r="3.5" fill="#000000"/>
+                    <rect x="-52" y="15" width="104" height="17" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+                    <text x="0" y="27" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#000000">[ ENTRANCE ]</text>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- Top-Left Passive Badge -->
+              <div class="locked-3d-badge">[ DEMO 3D ROOM · SCROLL LOCKED ]</div>
+
+              <!-- Top-Right High-Contrast Exit Button (>= 48x48px) -->
+              <button type="button" class="locked-3d-exit-btn" id="exitLocked3dBtn" aria-label="Exit 3D Explore Mode">✕ Exit</button>
+              <button type="button" class="anno-pin" data-anno="4" style="top: 62px; right: 16px;" aria-label="Annotation 4: Unmistakable Top-Right Exit Button">4</button>
+
+              <!-- Fading Lower-Center Gesture Hint -->
+              <div class="v-hint-pill" id="lockedHintPill">↔ Drag to look &nbsp;·&nbsp; Tap floor to walk</div>
+
+              <!-- Transient Toast inside Locked 3D -->
+              <div class="v-toast" id="lockedToast" role="status" aria-live="polite">Returned to entrance</div>
+
+              <!-- Bottom Thumb-Zone Controls -->
+              <div class="v-bottom-hud">
+                <div class="v-view-counter">Demo room · 4.8 MB</div>
+                <button type="button" class="v-reset-btn" id="lockedResetBtn" aria-label="Reset to entrance view" title="Reset to entrance view">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M4.5 8.5A6 6 0 1 1 5.6 13.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M4.5 4.2V8.8H9.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtle Simulated WhatsApp Link Toast -->
+          <div class="v-toast" id="waToast" role="status" aria-live="polite" style="bottom: 118px; z-index: 860;">
+            wa.me/60XXXXXXXXX?text=Hi%2C%20RM50%203D%20tour
+          </div>
+        </div>
+
+        <!-- SIMULATED 34px HOME INDICATOR SAFE AREA -->
+        <div class="phone-home-indicator" aria-hidden="true">
+          <div class="phone-home-pill"></div>
+        </div>
+
+        <!-- ERGONOMIC GUIDES OVERLAY -->
+        <div class="ergo-guides" aria-hidden="true">
+          <div class="ergo-band ergo-top-safe">
+            <span class="ergo-label-chip">WEBVIEW CHROME + SAFE TOP (0–76px)</span>
+          </div>
+          <div class="ergo-band ergo-thumb-zone">
+            <span class="ergo-label-chip">THUMB ZONE · BOTTOM 35% (y = 549–844px)</span>
+          </div>
+          <div class="ergo-band ergo-bottom-safe">
+            <span class="ergo-label-chip">SAFE-AREA-INSET-BOTTOM (34px)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wb-device-meta">
+        <span>TIP: Scroll inside phone frame · Tap "Explore Room in 3D"</span>
+        <span id="savedScrollMeta">SAVED SCROLL: 0px</span>
+      </div>
+    </section>
+
+    <!-- TOGGLEABLE UX RATIONALE SIDEBAR (8 PINS) -->
+    <aside class="wb-sidebar" id="annotationSidebar" aria-label="UX Rationale Annotations">
+      <div class="wb-sidebar-header">
+        <h2 class="wb-sidebar-title">Product 02 · UX Rationale (8 Pins)</h2>
+        <button type="button" class="wb-sidebar-close" id="closeSidebarBtn" aria-label="Close UX Notes">✕</button>
+      </div>
+      <div class="wb-sidebar-list">
+        <button type="button" class="anno-card" data-anno="1">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">01</span>
+            <span class="anno-card-title">Under-3s Outcome Hero</span>
+          </div>
+          <p class="anno-card-body">Pitches rental outcomes (faster tenants, fewer wasted viewings) instead of 3D tech jargon, anchored by a familiar FB Marketplace/Mudah flat listing card that preloads room.spz silently.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="2">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">02</span>
+            <span class="anno-card-title">Anti-Scrolljacking Scroll-to-3D Stage</span>
+          </div>
+          <p class="anno-card-body">3D viewport keeps pointer-events: none during vertical scroll, maps reveal strictly to normalized scroll progress (0.0–1.0), includes a Skip demo ↓ escape hatch, and respects prefers-reduced-motion.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="3">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">03</span>
+            <span class="anno-card-title">Explicit Opt-In "Tap to Explore" Lock</span>
+          </div>
+          <p class="anno-card-body">Prevents accidental scroll traps. Only tapping this 48px CTA locks page scroll (iOS WKWebView-safe scrollTop preservation + touch-action: none) for full 360° + floor-tap exploration.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="4">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">04</span>
+            <span class="anno-card-title">Unmistakable Top-Right ✕ Exit (&gt;= 48×48px)</span>
+          </div>
+          <p class="anno-card-body">Placed intentionally outside the bottom thumb drag zone with high-contrast monochrome framing so landlords always spot the exit and never tap it accidentally while panning.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="5">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">05</span>
+            <span class="anno-card-title">Stacked Before/After &amp; 3-Step Workflow</span>
+          </div>
+          <p class="anno-card-body">Single-column mobile cards contrast wasted physical viewings vs. pre-qualified chat leads, followed by a 3-step WhatsApp Document workflow removing all app-install/tech fear.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="6">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">06</span>
+            <span class="anno-card-title">FB Marketplace Link-Safety Proof</span>
+          </div>
+          <p class="anno-card-body">Directly defuses the #1 Malaysian landlord objection (FB shadowbanning external URLs) by visualizing the included "PM for Link" cover badge + QR code.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="7">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">07</span>
+            <span class="anno-card-title">Transparent Flat Pricing &amp; Collapsed FAQ</span>
+          </div>
+          <p class="anno-card-body">Single RM50 card (6 months live, +RM20 for 1 year, zero subscription) + 4 collapsed &lt;details&gt; accordions keep mobile scroll tight and scannable.</p>
+        </button>
+
+        <button type="button" class="anno-card" data-anno="8">
+          <div class="anno-card-head">
+            <span class="anno-num-badge">08</span>
+            <span class="anno-card-title">Sticky Thumb-Zone WhatsApp Bar</span>
+          </div>
+          <p class="anno-card-body">Pinned above env(safe-area-inset-bottom) with price anchor (RM50 flat · 6 months live) + 48px pre-filled wa.me CTA; auto-hides during Locked 3D Explore mode.</p>
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <button type="button" class="wb-mobile-notes-btn" id="mobileNotesBtn">[? UX Notes]</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var root = document.getElementById('workbenchRoot');
+      var phoneFrame = document.getElementById('phoneFrame');
+      var pitchScroll = document.getElementById('pitchScroll');
+      var pitchMetaLabel = document.getElementById('pitchMetaLabel');
+      var savedScrollMeta = document.getElementById('savedScrollMeta');
+
+      var jumpButtons = document.querySelectorAll('.wb-state-pill');
+      var toggleAnnotationsBtn = document.getElementById('toggleAnnotations');
+      var toggleErgoBtn = document.getElementById('toggleErgo');
+      var mobileNotesBtn = document.getElementById('mobileNotesBtn');
+      var closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+      var secScroll3d = document.getElementById('secScroll3d');
+      var secBeforeAfter = document.getElementById('secBeforeAfter');
+      var secLinkSafety = document.getElementById('secLinkSafety');
+      var secPricing = document.getElementById('secPricing');
+
+      var scroll3dPctLabel = document.getElementById('scroll3dPctLabel');
+      var scroll3dProgressBar = document.getElementById('scroll3dProgressBar');
+      var scroll3dRailFill = document.getElementById('scroll3dRailFill');
+      var scroll3dFlatLayer = document.getElementById('scroll3dFlatLayer');
+      var scroll3dRoomLayer = document.getElementById('scroll3dRoomLayer');
+      var scroll3dOptIn = document.getElementById('scroll3dOptIn');
+      var scroll3dCaption = document.getElementById('scroll3dCaption');
+      var skipDemoBtn = document.getElementById('skipDemoBtn');
+      var tapToExploreBtn = document.getElementById('tapToExploreBtn');
+
+      var stickyWaBar = document.getElementById('stickyWaBar');
+      var locked3dOverlay = document.getElementById('locked3dOverlay');
+      var exitLocked3dBtn = document.getElementById('exitLocked3dBtn');
+      var lockedCanvas = document.getElementById('lockedCanvas');
+      var lockedRoomScene = document.getElementById('lockedRoomScene');
+      var lockedHintPill = document.getElementById('lockedHintPill');
+      var lockedToast = document.getElementById('lockedToast');
+      var lockedResetBtn = document.getElementById('lockedResetBtn');
+      var lockedAstarHalo = document.getElementById('lockedAstarHalo');
+      var lockedAstarLine = document.getElementById('lockedAstarLine');
+      var lockedReticle = document.getElementById('lockedReticle');
+      var waToast = document.getElementById('waToast');
+
+      var isLocked3d = false;
+      var savedScrollTop = 0;
+      var lockedYawPx = 0;
+      var lockedToastTimer = null;
+      var waToastTimer = null;
+
+      var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+
+      var lockedRoutes = {
+        window: { x: 164, y: 436, d: 'M 195 650 C 175 604, 138 560, 152 504 C 158 478, 162 458, 164 436' },
+        mid: { x: 164, y: 526, d: 'M 195 650 C 180 612, 156 572, 164 526' },
+        wardrobe: { x: 88, y: 596, d: 'M 195 650 C 154 646, 118 630, 88 596' },
+        footbed: { x: 294, y: 614, d: 'M 195 650 C 232 644, 266 634, 294 614' }
+      };
+
+      function setActiveJumpPill(key) {
+        jumpButtons.forEach(function (btn) {
+          var active = btn.getAttribute('data-jump') === key;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      /* Compute normalized Scroll-to-3D progress (0.0 -> 1.0) from real scroll position */
+      function updateScroll3d() {
+        var scrollTop = pitchScroll.scrollTop;
+        var trackStart = secScroll3d.offsetTop - 12;
+        var stickyHeight = 492;
+        var scrollableSpan = Math.max(1, secScroll3d.offsetHeight - stickyHeight);
+        var rawProgress = (scrollTop - trackStart) / scrollableSpan;
+        var p = Math.max(0, Math.min(1, rawProgress));
+
+        if (reducedMotionQuery && reducedMotionQuery.matches) {
+          p = 1;
+        }
+
+        var pct = Math.round(p * 100);
+        scroll3dPctLabel.textContent = 'Scroll: ' + pct + '%';
+        scroll3dProgressBar.setAttribute('aria-valuenow', String(pct));
+        scroll3dRailFill.style.width = pct + '%';
+
+        /* Cross-fade flat photo -> 3D room wireframe + smooth dolly-in scale */
+        var roomOpacity = Math.max(0, Math.min(1, (p - 0.15) / 0.45));
+        var flatOpacity = Math.max(0, 1 - Math.max(0, (p - 0.15) / 0.35));
+        var dollyScale = 0.92 + p * 0.15;
+        var dollyShiftY = (1 - p) * 14;
+
+        scroll3dFlatLayer.style.opacity = flatOpacity.toFixed(3);
+        scroll3dRoomLayer.style.opacity = roomOpacity.toFixed(3);
+        scroll3dRoomLayer.style.transform = 'scale(' + dollyScale.toFixed(3) + ') translateY(' + dollyShiftY.toFixed(1) + 'px)';
+
+        /* Reveal explicit opt-in Tap to Explore button at >= 80% scroll */
+        var optInReady = p >= 0.80;
+        scroll3dOptIn.classList.toggle('is-ready', optInReady);
+
+        if (p < 0.30) {
+          scroll3dCaption.textContent = 'Step 1: What renters normally see — 1 flat angle.';
+        } else if (p < 0.80) {
+          scroll3dCaption.textContent = 'Step 2: As they scroll, the room opens in live 3D — no app needed.';
+        } else {
+          scroll3dCaption.textContent = 'Step 3: Ready! Tap the button above to lock scroll & walk inside.';
+        }
+
+        if (!isLocked3d) {
+          pitchMetaLabel.textContent = 'SCROLL: ' + Math.round(scrollTop) + 'px · STAGE: ' + pct + '%';
+          if (scrollTop < secScroll3d.offsetTop - 80) {
+            setActiveJumpPill('hero');
+          } else if (scrollTop < secPricing.offsetTop - 160) {
+            setActiveJumpPill('scroll50');
+          } else {
+            setActiveJumpPill('pricing');
+          }
+        }
+      }
+
+      pitchScroll.addEventListener('scroll', updateScroll3d, { passive: true });
+
+      /* Escape hatch: Skip demo ↓ */
+      skipDemoBtn.addEventListener('click', function () {
+        pitchScroll.scrollTo({ top: secBeforeAfter.offsetTop - 8, behavior: 'smooth' });
+      });
+
+      /* Locked Full-Viewport 3D Explore Mode (State 2B) */
+      function enterLocked3d() {
+        savedScrollTop = pitchScroll.scrollTop;
+        savedScrollMeta.textContent = 'SAVED SCROLL: ' + Math.round(savedScrollTop) + 'px';
+        isLocked3d = true;
+        pitchScroll.classList.add('is-scroll-locked');
+        stickyWaBar.classList.add('is-hidden');
+        locked3dOverlay.classList.add('is-open');
+        lockedHintPill.style.display = 'block';
+        setLockedYaw(0);
+        setActiveJumpPill('locked3d');
+        pitchMetaLabel.textContent = 'MODE: LOCKED 3D EXPLORE (SCROLL LOCKED)';
+      }
+
+      function exitLocked3d() {
+        isLocked3d = false;
+        locked3dOverlay.classList.remove('is-open');
+        pitchScroll.classList.remove('is-scroll-locked');
+        pitchScroll.scrollTop = savedScrollTop;
+        stickyWaBar.classList.remove('is-hidden');
+        updateScroll3d();
+      }
+
+      tapToExploreBtn.addEventListener('click', enterLocked3d);
+      exitLocked3dBtn.addEventListener('click', exitLocked3d);
+
+      /* Locked 3D Interactions: Drag-to-Look, Floor-Tap A*, Obstacles, Reset */
+      function showLockedToast(msg) {
+        if (lockedToastTimer) clearTimeout(lockedToastTimer);
+        lockedToast.textContent = msg;
+        lockedToast.classList.add('is-visible');
+        lockedToastTimer = setTimeout(function () {
+          lockedToast.classList.remove('is-visible');
+        }, 1200);
+      }
+
+      function setLockedYaw(px) {
+        lockedYawPx = Math.max(-36, Math.min(36, px));
+        lockedRoomScene.setAttribute('transform', 'translate(' + lockedYawPx.toFixed(1) + ', 0)');
+      }
+
+      var lockedDown = false;
+      var lockedPointerId = null;
+      var lockedCaptured = false;
+      var lockedStartX = 0;
+      var lockedStartY = 0;
+      var lockedStartYaw = 0;
+      var lockedDragged = false;
+      var lockedDownTarget = null;
+      var lockedLastTapTs = 0;
+
+      function handleLockedTap(targetEl) {
+        if (!targetEl) return;
+        var now = Date.now();
+        if (now - lockedLastTapTs < 80) return;
+
+        var spotEl = targetEl.closest ? targetEl.closest('[data-hotspot], [data-spot], .locked-hotspot') : null;
+        if (spotEl) {
+          lockedLastTapTs = now;
+          lockedHintPill.style.display = 'none';
+          var route = lockedRoutes[spotEl.getAttribute('data-hotspot') || spotEl.getAttribute('data-spot')];
+          if (!route) return;
+          lockedAstarHalo.setAttribute('d', route.d);
+          lockedAstarLine.setAttribute('d', route.d);
+          lockedReticle.setAttribute('transform', 'translate(' + route.x + ', ' + route.y + ')');
+          return;
+        }
+
+        var obsEl = targetEl.closest ? targetEl.closest('[data-obstacle], .locked-obstacle') : null;
+        if (obsEl) {
+          lockedLastTapTs = now;
+          lockedHintPill.style.display = 'none';
+          showLockedToast('Walkable floor area only');
+        }
+      }
+
+      lockedCanvas.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && e.target.closest('button')) return;
+        lockedHintPill.style.display = 'none';
+        lockedDown = true;
+        lockedPointerId = e.pointerId;
+        lockedCaptured = false;
+        lockedDragged = false;
+        lockedStartX = e.clientX;
+        lockedStartY = e.clientY;
+        lockedStartYaw = lockedYawPx;
+        lockedDownTarget = e.target;
+      });
+
+      lockedCanvas.addEventListener('pointermove', function (e) {
+        if (!lockedDown) return;
+        var dx = e.clientX - lockedStartX;
+        var dy = e.clientY - lockedStartY;
+        if (!lockedDragged && Math.hypot(dx, dy) >= 10) {
+          lockedDragged = true;
+          lockedCanvas.classList.add('is-dragging');
+          if (!lockedCaptured && lockedCanvas.setPointerCapture && lockedPointerId != null) {
+            try {
+              lockedCanvas.setPointerCapture(lockedPointerId);
+              lockedCaptured = true;
+            } catch (err) {}
+          }
+        }
+        if (lockedDragged) {
+          setLockedYaw(lockedStartYaw + dx * 0.45);
+        }
+      });
+
+      function endLockedDrag(e) {
+        if (!lockedDown) return;
+        var wasDrag = lockedDragged;
+        var tapTarget = lockedDownTarget || (e && e.target);
+        if (lockedCaptured && lockedCanvas.releasePointerCapture && lockedPointerId != null) {
+          try { lockedCanvas.releasePointerCapture(lockedPointerId); } catch (err) {}
+        }
+        lockedDown = false;
+        lockedPointerId = null;
+        lockedCaptured = false;
+        lockedDownTarget = null;
+        lockedCanvas.classList.remove('is-dragging');
+        if (!wasDrag && e && e.type === 'pointerup') {
+          handleLockedTap(tapTarget);
+        }
+        setTimeout(function () { lockedDragged = false; }, 50);
+      }
+
+      lockedCanvas.addEventListener('pointerup', endLockedDrag);
+      lockedCanvas.addEventListener('pointercancel', endLockedDrag);
+
+      document.querySelectorAll('.locked-hotspot').forEach(function (spot) {
+        spot.addEventListener('click', function (e) {
+          if (lockedDragged) return;
+          e.stopPropagation();
+          handleLockedTap(spot);
+        });
+      });
+
+      document.querySelectorAll('.locked-obstacle').forEach(function (obs) {
+        obs.addEventListener('click', function (e) {
+          if (lockedDragged) return;
+          e.stopPropagation();
+          handleLockedTap(obs);
+        });
+      });
+
+      lockedResetBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        lockedHintPill.style.display = 'none';
+        setLockedYaw(0);
+        var route = lockedRoutes.window;
+        lockedAstarHalo.setAttribute('d', route.d);
+        lockedAstarLine.setAttribute('d', route.d);
+        lockedReticle.setAttribute('transform', 'translate(' + route.x + ', ' + route.y + ')');
+        showLockedToast('Returned to entrance');
+      });
+
+      /* Workbench Quick-Jump Pills */
+      jumpButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-jump');
+          if (target === 'locked3d') {
+            var readyScroll = secScroll3d.offsetTop - 12 + Math.round((secScroll3d.offsetHeight - 492) * 0.92);
+            if (!isLocked3d) {
+              pitchScroll.scrollTop = readyScroll;
+              updateScroll3d();
+              enterLocked3d();
+            }
+            return;
+          }
+
+          if (isLocked3d) {
+            exitLocked3d();
+          }
+
+          if (target === 'hero') {
+            pitchScroll.scrollTop = 0;
+          } else if (target === 'scroll50') {
+            var midScroll = secScroll3d.offsetTop - 12 + Math.round((secScroll3d.offsetHeight - 492) * 0.50);
+            pitchScroll.scrollTop = midScroll;
+          } else if (target === 'pricing') {
+            pitchScroll.scrollTop = secPricing.offsetTop - 16;
+          }
+          updateScroll3d();
+          setActiveJumpPill(target);
+        });
+      });
+
+      /* Simulated WhatsApp Handoff Preview Toast */
+      document.querySelectorAll('.wa-cta-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (waToastTimer) clearTimeout(waToastTimer);
+          waToast.classList.add('is-visible');
+          waToastTimer = setTimeout(function () {
+            waToast.classList.remove('is-visible');
+          }, 2200);
+        });
+      });
+
+      /* Annotations Toggle + Pin/Card Sync (Default: OFF) */
+      var annotationsOn = false;
+      function setAnnotations(on) {
+        annotationsOn = on;
+        root.classList.toggle('show-annotations', on);
+        toggleAnnotationsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        toggleAnnotationsBtn.textContent = on ? '[Annotations: ON]' : '[Annotations: OFF]';
+      }
+
+      toggleAnnotationsBtn.addEventListener('click', function () {
+        setAnnotations(!annotationsOn);
+      });
+
+      mobileNotesBtn.addEventListener('click', function () {
+        setAnnotations(!annotationsOn);
+      });
+
+      closeSidebarBtn.addEventListener('click', function () {
+        setAnnotations(false);
+      });
+
+      function focusAnnotationTarget(num) {
+        document.querySelectorAll('.anno-pin, .anno-card').forEach(function (el) {
+          el.classList.toggle('is-highlighted', el.getAttribute('data-anno') === num);
+        });
+
+        if (num === '4') {
+          if (!isLocked3d) {
+            var readyScroll = secScroll3d.offsetTop - 12 + Math.round((secScroll3d.offsetHeight - 492) * 0.92);
+            pitchScroll.scrollTop = readyScroll;
+            updateScroll3d();
+            enterLocked3d();
+          }
+          return;
+        }
+
+        if (isLocked3d) {
+          exitLocked3d();
+        }
+
+        if (num === '1') {
+          pitchScroll.scrollTop = 0;
+        } else if (num === '2') {
+          pitchScroll.scrollTop = secScroll3d.offsetTop - 12 + Math.round((secScroll3d.offsetHeight - 492) * 0.50);
+        } else if (num === '3') {
+          pitchScroll.scrollTop = secScroll3d.offsetTop - 12 + Math.round((secScroll3d.offsetHeight - 492) * 0.92);
+        } else if (num === '5') {
+          pitchScroll.scrollTop = secBeforeAfter.offsetTop - 12;
+        } else if (num === '6') {
+          pitchScroll.scrollTop = secLinkSafety.offsetTop - 16;
+        } else if (num === '7') {
+          pitchScroll.scrollTop = secPricing.offsetTop - 16;
+        }
+        updateScroll3d();
+      }
+
+      document.querySelectorAll('.anno-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          focusAnnotationTarget(card.getAttribute('data-anno'));
+        });
+      });
+
+      document.querySelectorAll('.anno-pin').forEach(function (pin) {
+        pin.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var num = pin.getAttribute('data-anno');
+          document.querySelectorAll('.anno-pin, .anno-card').forEach(function (el) {
+            el.classList.toggle('is-highlighted', el.getAttribute('data-anno') === num);
+          });
+          var matchingCard = document.querySelector('.anno-card[data-anno="' + num + '"]');
+          if (matchingCard && matchingCard.scrollIntoView) {
+            matchingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      });
+
+      /* Ergonomic Guides Toggle (Default: OFF) */
+      var ergoOn = false;
+      toggleErgoBtn.addEventListener('click', function () {
+        ergoOn = !ergoOn;
+        phoneFrame.classList.toggle('show-ergo', ergoOn);
+        toggleErgoBtn.setAttribute('aria-pressed', ergoOn ? 'true' : 'false');
+        toggleErgoBtn.textContent = ergoOn ? '[Ergonomic Guides: ON]' : '[Ergonomic Guides: OFF]';
+      });
+
+      /* Initialize scroll-to-3D state */
+      updateScroll3d();
+    })();
+  </script>
+</body>
+</html>

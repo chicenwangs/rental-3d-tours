@@ -1,0 +1,845 @@
+:root {
+  --app-height: 100dvh;
+  --bg-dark: #0e1015;
+  --bg-surface: #161922;
+  --bg-card: #ffffff;
+  --text-light: #f6f7fb;
+  --text-muted: rgba(246, 247, 251, 0.68);
+  --text-subtle: rgba(246, 247, 251, 0.48);
+  --text-dark: #14171f;
+  --text-dark-muted: #5a6270;
+  --accent: #25d366;
+  --accent-dark: #1da851;
+  --brand-blue: #1877f2;
+  --glass-bg: rgba(15, 18, 26, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+/* ============================================================================
+ * Shared 3D Viewer Stage & Canvas
+ * ========================================================================== */
+
+.viewer-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-height);
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #1d2230 0%, #0e1015 75%);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewer-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.viewer-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+ * Direct Portrait Renter Viewer (/tour/<slug>, /t/<slug>, ?tour=<slug>)
+ * ========================================================================== */
+
+.tour-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-height);
+  overflow: hidden;
+  background: var(--bg-dark);
+}
+
+.tour-hud-top {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  right: calc(14px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.tour-title-chip {
+  max-width: calc(100% - 56px);
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-light);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+}
+
+.hud-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-light);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.hud-icon-btn:active {
+  transform: scale(0.93);
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.hud-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Fading "Drag to look" hint pill — disappears permanently on first touch */
+.drag-hint-pill {
+  position: absolute;
+  left: 50%;
+  bottom: calc(56px + var(--safe-bottom));
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 14, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 22;
+  opacity: 1;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  animation: hint-pulse 2.2s ease-in-out infinite;
+}
+
+.drag-hint-pill.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  animation: none;
+}
+
+@keyframes hint-pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.03);
+  }
+}
+
+/* Subtle muted gray view counter at bottom */
+.view-counter-badge {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.42);
+  color: rgba(226, 232, 240, 0.62);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  z-index: 18;
+  transition: opacity 0.3s ease;
+}
+
+.view-counter-badge:empty {
+  display: none;
+}
+
+/* Loading & Graceful Missing-Splat Demo Overlay */
+.viewer-status-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  z-index: 15;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.viewer-status-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.viewer-status-card {
+  max-width: 320px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(14, 17, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-light);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36);
+}
+
+.viewer-status-card.is-compact {
+  margin-top: auto;
+  margin-bottom: calc(96px + var(--safe-bottom));
+  padding: 12px 16px;
+}
+
+.viewer-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(37, 211, 102, 0.14);
+  color: #6ee7b7;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.viewer-status-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.viewer-status-body {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.viewer-status-code {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: #e2e8f0;
+}
+
+.spinner-ring {
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.18);
+  border-top-color: #ffffff;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================================
+ * Landlord Scroll-to-3D Pitch Page (/)
+ * ========================================================================== */
+
+.pitch-root {
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* Sticky full-viewport 3D backdrop behind scroll layers */
+.pitch-bg-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--app-height);
+  z-index: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #202736 0%, #0e1015 80%);
+}
+
+.pitch-canvas-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+
+.pitch-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pitch-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 12, 18, 0.56) 0%,
+    rgba(10, 12, 18, 0.18) 38%,
+    rgba(10, 12, 18, 0.72) 100%
+  );
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.pitch-root.is-exploring .pitch-bg-scrim {
+  opacity: 0;
+}
+
+/* Scrollable foreground story */
+.pitch-scroll-track {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: calc(98px + var(--safe-bottom));
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pitch-root.is-exploring .pitch-scroll-track {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.98);
+}
+
+/* Stage 1 (Scroll 0%): Realistic FB Marketplace / Mudah.my flat room listing card */
+.pitch-section-top {
+  min-height: 92vh;
+  padding: calc(16px + var(--safe-top)) 16px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.pitch-top-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding: 0 2px;
+}
+
+.pitch-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pitch-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.listing-card {
+  background: var(--bg-card);
+  color: var(--text-dark);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
+  transition: opacity 0.15s linear, transform 0.15s linear;
+}
+
+.listing-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-bottom: 1px solid #eef0f4;
+  font-size: 12px;
+  color: var(--text-dark-muted);
+}
+
+.listing-platform-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--brand-blue);
+}
+
+.listing-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #273043 0%, #3d4b64 48%, #1e2432 100%);
+  overflow: hidden;
+}
+
+.listing-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.listing-photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 214, 153, 0.25), transparent 55%),
+    linear-gradient(145deg, #2b3447 0%, #171c26 100%);
+}
+
+.listing-photo-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(15, 18, 26, 0.72);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.listing-photo-count {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 18, 26, 0.65);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.listing-card-body {
+  padding: 14px 16px 16px;
+}
+
+.listing-price {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111827;
+}
+
+.listing-title {
+  margin: 3px 0 4px;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.listing-location {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: var(--text-dark-muted);
+}
+
+.listing-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px solid #eef0f4;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: #374151;
+}
+
+.listing-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.listing-bullets li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.scroll-cue-arrow {
+  width: 22px;
+  height: 22px;
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+@keyframes bounce-down {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(6px);
+    opacity: 1;
+  }
+}
+
+/* Stage 2 (Mid-scroll 20%–70%): Concise RM50 value cards floating over live 3D push-in */
+.pitch-section-mid {
+  min-height: 115vh;
+  padding: 20vh 16px 18vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32vh;
+  pointer-events: none;
+}
+
+.pitch-value-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(14, 17, 25, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34);
+}
+
+.pitch-value-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
+
+.pitch-value-heading {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.pitch-value-copy {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Stage 3 (Bottom 80%–100%): Tap to Explore CTA */
+.pitch-section-bottom {
+  min-height: 76vh;
+  padding: 14vh 16px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  gap: 14px;
+}
+
+.explore-card {
+  width: 100%;
+  padding: 20px 18px;
+  border-radius: 20px;
+  background: rgba(14, 17, 25, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.explore-card h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.explore-card p {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.btn-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0e1015;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-explore:active {
+  transform: scale(0.97);
+  background: #e2e8f0;
+}
+
+.pitch-direct-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: rgba(246, 247, 251, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Explore Mode Overlay HUD (only visible when scroll-locked in 3D explore mode) */
+.explore-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.pitch-root.is-exploring .explore-hud {
+  opacity: 1;
+}
+
+.explore-hud-top {
+  position: absolute;
+  top: calc(12px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  right: calc(14px + var(--safe-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.explore-hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-close-explore {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(12, 14, 20, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  cursor: pointer;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.pitch-root.is-exploring .btn-close-explore,
+.pitch-root.is-exploring .explore-hud .hud-icon-btn {
+  pointer-events: auto;
+}
+
+.btn-close-explore:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Sticky Landlord WhatsApp Footer CTA */
+.pitch-sticky-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px calc(14px + var(--safe-right)) calc(10px + var(--safe-bottom))
+    calc(14px + var(--safe-left));
+  background: rgba(14, 17, 24, 0.88);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.pitch-footer-inner {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pitch-footer-copy {
+  min-width: 0;
+}
+
+.pitch-footer-price {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.pitch-footer-sub {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: #062812;
+  font-size: 13.5px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.btn-whatsapp:active {
+  transform: scale(0.96);
+  background: var(--accent-dark);
+}
+
+.btn-whatsapp svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+/* Move explore-mode hint pill and view counter above sticky footer */
+.pitch-root .drag-hint-pill {
+  bottom: calc(92px + var(--safe-bottom));
+}
+
+.pitch-root .view-counter-badge {
+  bottom: calc(74px + var(--safe-bottom));
+}

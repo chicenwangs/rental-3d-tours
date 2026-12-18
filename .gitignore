@@ -1,0 +1,31 @@
+# Raw media & heavy 3D intermediates (never commit to Git)
+listings/*/work/
+listings/**/work/
+listings/**/input/*.mp4
+listings/**/input/*.mov
+listings/**/input/*.avi
+listings/**/input/*.mkv
+listings/**/frames/
+listings/**/colmap/
+listings/**/raw.ply
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.ply
+*.db
+*.db-shm
+*.db-wal
+
+# Node / Python / Cloudflare / OS
+node_modules/
+viewer/dist/
+dist/
+.wrangler/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.env
+.env.local

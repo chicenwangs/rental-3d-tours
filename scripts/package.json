@@ -1,0 +1,12 @@
+{
+  "name": "rental-3d-tours-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@playcanvas/splat-transform": "3.13.1",
+    "qrcode": "1.5.4",
+    "sharp": "0.35.6"
+  }
+}
